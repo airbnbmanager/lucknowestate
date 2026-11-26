@@ -29,7 +29,13 @@ if (isVercel) {
 
 const db = new DatabaseSync(path.join(DATA, 'lucknowestate.db'));
 
-db.exec(`PRAGMA journal_mode=WAL;
+try {
+  db.exec(`PRAGMA journal_mode=${isVercel ? 'MEMORY' : 'WAL'};`);
+} catch (e) {
+  console.error('Pragma error:', e);
+}
+
+db.exec(`
 CREATE TABLE IF NOT EXISTS callers(id TEXT PRIMARY KEY, name TEXT, pin_hash TEXT);
 CREATE TABLE IF NOT EXISTS leads(
   id TEXT PRIMARY KEY,
@@ -96,6 +102,119 @@ const check = (pin, h) => {
 };
 const clean = v => String(v == null ? '' : v).slice(0, 500);
 const uid = () => crypto.randomUUID();
+
+// Ensure initial callers exist in database
+try {
+  const callerCheck = one('SELECT COUNT(*) as c FROM callers');
+  if (!callerCheck || callerCheck.c === 0) {
+    run('INSERT OR IGNORE INTO callers VALUES(?,?,?)', uid(), 'Riya Sharma', hash('1234'));
+    run('INSERT OR IGNORE INTO callers VALUES(?,?,?)', uid(), 'Amit Verma', hash('5678'));
+  }
+
+  const leadCheck = one('SELECT COUNT(*) as c FROM leads');
+  if (!leadCheck || leadCheck.c === 0) {
+    const riya = one("SELECT id FROM callers WHERE name='Riya Sharma'");
+    const amit = one("SELECT id FROM callers WHERE name='Amit Verma'");
+    const riyaId = riya ? riya.id : '';
+    const amitId = amit ? amit.id : '';
+    const now = Date.now();
+    const iso = (msAgo = 0) => new Date(now - msAgo).toISOString();
+
+    const sampleLeads = [
+      {
+        id: uid(),
+        created_at: iso(3600000 * 2),
+        name: 'Vikramaditya Singh',
+        phone: '9839012345',
+        email: 'vikram.singh@gmail.com',
+        interest: 'Plot',
+        budget: '50 Lakh–1 Cr',
+        property: 'Greenwood Gated Plots (1,800 sq.ft)',
+        message: 'Looking for LDA approved corner plot near Kisan Path.',
+        utm_source: 'Google Search',
+        assigned_to: riyaId,
+        status: 'site-visit'
+      },
+      {
+        id: uid(),
+        created_at: iso(3600000 * 5),
+        name: 'Dr. Anurag Mehrotra',
+        phone: '9415098765',
+        email: 'dr.anurag@apollo.org',
+        interest: 'Villa',
+        budget: '1 Cr–2.5 Cr',
+        property: 'Royal Palms Luxury Villa (4 BHK)',
+        message: 'Interested in gated community villa with private lawn.',
+        utm_source: 'Meta Ads',
+        assigned_to: amitId,
+        status: 'interested'
+      },
+      {
+        id: uid(),
+        created_at: iso(3600000 * 12),
+        name: 'Pooja Agarwal',
+        phone: '9792112233',
+        email: 'pooja.agarwal@outlook.com',
+        interest: 'Flat',
+        budget: '50 Lakh–1 Cr',
+        property: 'Hazratganj High-Street Studio (2 BHK)',
+        message: 'Family shifting from Kanpur. Looking for immediate possession.',
+        utm_source: 'Instagram',
+        assigned_to: riyaId,
+        status: 'contacted'
+      },
+      {
+        id: uid(),
+        created_at: iso(3600000 * 20),
+        name: 'Sandeep Srivastava',
+        phone: '9450034567',
+        email: 'sandeep.sri@tcs.com',
+        interest: 'Commercial',
+        budget: '1 Cr–2.5 Cr',
+        property: 'Cyber Heights Tower B (Retail Showroom)',
+        message: 'Need ground floor showroom on Vibhuti Khand main road.',
+        utm_source: 'Direct',
+        assigned_to: amitId,
+        status: 'new'
+      },
+      {
+        id: uid(),
+        created_at: iso(3600000 * 48),
+        name: 'Col. Rajeshwar Nath',
+        phone: '9838045678',
+        email: 'col.rajeshwar@army.in',
+        interest: 'Plot',
+        budget: '25–50 Lakh',
+        property: 'Greenwood Gated Plots (1,200 sq.ft)',
+        message: 'Token booked, registry scheduled next week.',
+        utm_source: 'Referral',
+        assigned_to: riyaId,
+        status: 'won'
+      }
+    ];
+
+    for (const lead of sampleLeads) {
+      run(
+        `INSERT INTO leads (id, created_at, name, phone, email, interest, budget, message, property, utm_source, assigned_to, status)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        lead.id, lead.created_at, lead.name, lead.phone, lead.email,
+        lead.interest, lead.budget, lead.message, lead.property,
+        lead.utm_source, lead.assigned_to, lead.status
+      );
+    }
+
+    if (riyaId) {
+      run(`INSERT INTO calls VALUES(?,?,?,?,?,?,?)`, uid(), sampleLeads[0].id, riyaId, 'Riya Sharma', iso(3600000), 'Site visit fixed', 'Site visit scheduled for Sunday 11 AM.', iso(-86400000 * 2));
+      run(`INSERT INTO calls VALUES(?,?,?,?,?,?,?)`, uid(), sampleLeads[2].id, riyaId, 'Riya Sharma', iso(3600000 * 8), 'Call back requested', 'Discussed flat details. Client requested callback tomorrow at 3 PM.', iso(-86400000));
+      run(`INSERT INTO calls VALUES(?,?,?,?,?,?,?)`, uid(), sampleLeads[4].id, riyaId, 'Riya Sharma', iso(3600000 * 24), 'Deal done', 'Token paid, advance registry papers ready.', null);
+    }
+    if (amitId) {
+      run(`INSERT INTO calls VALUES(?,?,?,?,?,?,?)`, uid(), sampleLeads[1].id, amitId, 'Amit Verma', iso(3600000 * 3), 'Interested', 'Client interested in Sushant Golf City 4 BHK Villa. Shared brochure on WhatsApp.', iso(-86400000));
+    }
+  }
+} catch (e) {
+  console.error('Callers/leads init check:', e);
+}
 
 // Standard Property Catalog for Lucknow
 const PROPERTIES = [
@@ -256,8 +375,18 @@ setInterval(() => {
   run('DELETE FROM sessions WHERE expires < ?', Date.now());
 }, 36e5).unref();
 
-const body = req =>
-  new Promise(r => {
+const body = req => {
+  if (req.body !== undefined && req.body !== null) {
+    if (typeof req.body === 'string') {
+      try {
+        return Promise.resolve(JSON.parse(req.body));
+      } catch {
+        return Promise.resolve({});
+      }
+    }
+    return Promise.resolve(req.body);
+  }
+  return new Promise(r => {
     let b = '';
     req.on('data', c => {
       b += c;
@@ -271,6 +400,7 @@ const body = req =>
       }
     });
   });
+};
 
 const send = (res, c, d, t = 'application/json', h = {}) => {
   res.writeHead(c, {
@@ -283,8 +413,8 @@ const send = (res, c, d, t = 'application/json', h = {}) => {
   res.end(typeof d === 'string' || Buffer.isBuffer(d) ? d : JSON.stringify(d));
 };
 
-const ip = req => (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
-const cookie = (req, n) => ((req.headers.cookie || '').split(/;\s*/).find(c => c.startsWith(n + '=')) || '').slice(n.length + 1);
+const ip = req => (((req.headers && req.headers['x-forwarded-for']) || (req.socket && req.socket.remoteAddress) || '127.0.0.1')).split(',')[0].trim();
+const cookie = (req, n) => (((req.headers && (req.headers.cookie || req.headers.Cookie)) || '').split(/;\s*/).find(c => c.startsWith(n + '=')) || '').slice(n.length + 1);
 const session = req => {
   const t = cookie(req, 'lko');
   return t ? one('SELECT * FROM sessions WHERE token=? AND expires>?', sha(t), Date.now()) : null;
@@ -347,8 +477,35 @@ function notify(l) {
 }
 
 async function handle(req, res) {
-  const U = new URL(req.url, 'http://localhost:' + PORT);
-  const p = U.pathname;
+  if (req.method === 'OPTIONS') {
+    return send(res, 204, '');
+  }
+
+  const rawUrl = req.url || '/';
+  const U = new URL(rawUrl, 'http://localhost:' + PORT);
+  let p = U.searchParams.get('__route')
+       || (req.query && req.query.__route)
+       || req.headers['x-matched-path']
+       || req.headers['x-invoke-path']
+       || U.pathname;
+
+  if (p === '/api/index.js' || p === '/api/index' || p === '/api' || p.startsWith('/api/[...')) {
+    if (req.query && req.query.path) {
+      const sub = Array.isArray(req.query.path) ? req.query.path.join('/') : req.query.path;
+      p = '/api/' + sub;
+    } else {
+      const alt = U.searchParams.get('__route') || (req.query && req.query.__route) || req.headers['x-matched-path'] || req.headers['x-invoke-path'];
+      if (alt && alt !== p) p = alt;
+    }
+  }
+
+  if (p.includes('?')) {
+    p = p.split('?')[0];
+  }
+  if (p.length > 1 && p.endsWith('/')) {
+    p = p.slice(0, -1);
+  }
+
   const I = ip(req);
   const M = req.method;
 
@@ -451,13 +608,13 @@ async function handle(req, res) {
     const tok = crypto.randomBytes(32).toString('hex');
     run('INSERT INTO sessions VALUES(?,?,?,?)', sha(tok), s.role, s.caller_id, Date.now() + 6048e5);
 
-    const isSecure = req.headers['x-forwarded-proto'] === 'https';
+    const isSecure = req.headers['x-forwarded-proto'] === 'https' || isVercel;
     return send(
       res,
       200,
       { ok: true, role: s.role, name: s.name },
       'application/json',
-      { 'Set-Cookie': `lko=${tok}; HttpOnly; SameSite=Strict; Path=/; Max-Age=604800${isSecure ? '; Secure' : ''}` }
+      { 'Set-Cookie': `lko=${tok}; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800${isSecure ? '; Secure' : ''}` }
     );
   }
 
@@ -606,6 +763,11 @@ async function handle(req, res) {
     return send(res, 404, { error: 'Admin API route not found' });
   }
 
+  // Ensure unmatched API routes return JSON 404, never index.html!
+  if (p.startsWith('/api/') || p === '/api') {
+    return send(res, 404, { error: `API route not found: ${p}` });
+  }
+
   // Static File Serving
   let fp = path.join(PUB, p === '/' ? 'index.html' : p);
   if (!fp.startsWith(PUB) || !fs.existsSync(fp) || fs.statSync(fp).isDirectory()) {
@@ -637,7 +799,7 @@ const server = http.createServer((req, res) => {
 
 module.exports = handle;
 
-if (require.main === module || !isVercel) {
+if (require.main === module) {
   server.listen(PORT, () => {
     console.log(`====================================================`);
     console.log(`🏰 Lucknow Estate Portal & CRM is Running!`);
