@@ -1516,6 +1516,15 @@
       if (prop) openPropertyModal(prop);
     }
 
+    function checkUnauthorized(res) {
+      if (res && res.status === 401) {
+        showAuth();
+        alert('Aapka admin session expire ho gaya hai. Kripya login karein.');
+        return true;
+      }
+      return false;
+    }
+
     async function deleteProperty(id) {
       if (!confirm('Kya aap is property ko catalog se delete karna chahte hain?')) return;
       try {
@@ -1524,6 +1533,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ id })
         });
+        if (checkUnauthorized(res)) return;
         if (res.ok) {
           loadProperties();
         } else {
@@ -1567,11 +1577,12 @@
           body: JSON.stringify(payload)
         });
 
+        if (checkUnauthorized(res)) return;
         if (res.ok) {
           closePropertyModal();
           loadProperties();
         } else {
-          const err = await res.json();
+          const err = await res.json().catch(() => ({}));
           alert(err.error || 'Property save nahi ho saki');
         }
       } catch (err) {
@@ -1597,20 +1608,22 @@
 
     // Lead Actions
     async function assignCaller(id, callerId) {
-      await fetch('/api/admin/assign', {
+      const res = await fetch('/api/admin/assign', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id, callerId })
       });
+      if (checkUnauthorized(res)) return;
       loadData();
     }
 
     async function updateLeadStatus(id, status) {
-      await fetch('/api/admin/status', {
+      const res = await fetch('/api/admin/status', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id, status })
       });
+      if (checkUnauthorized(res)) return;
       loadData();
     }
 
@@ -1636,11 +1649,12 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name, pin })
         });
+        if (checkUnauthorized(res)) return;
         if (res.ok) {
           closeAddCallerModal();
           loadData();
         } else {
-          const err = await res.json();
+          const err = await res.json().catch(() => ({}));
           alert(err.error || 'Caller add nahi ho saka');
         }
       } catch (e) {
@@ -1656,17 +1670,19 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id, pin: newPin.trim() })
       });
+      if (checkUnauthorized(res)) return;
       if (res.ok) alert('Caller PIN successfully updated!');
       else alert('PIN update nahi hua');
     }
 
     async function removeCaller(id) {
       if (!confirm('Kya aap is telecaller ko remove karna chahte hain?')) return;
-      await fetch('/api/admin/callers/remove', {
+      const res = await fetch('/api/admin/callers/remove', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id })
       });
+      if (checkUnauthorized(res)) return;
       loadData();
     }
 

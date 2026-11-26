@@ -735,7 +735,13 @@
           closeCallModal();
           loadLeads();
         } else {
-          const err = await res.json();
+          if (res.status === 401) {
+            closeCallModal();
+            showLogin();
+            alert('Aapka session expire ho gaya tha. Kripya login karein.');
+            return;
+          }
+          const err = await res.json().catch(() => ({}));
           alert(err.error || 'Save nahi ho saka');
         }
       } catch (err) {

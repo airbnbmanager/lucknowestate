@@ -156,8 +156,8 @@ const uid = () => crypto.randomUUID();
 try {
   const callerCheck = one('SELECT COUNT(*) as c FROM callers');
   if (!callerCheck || callerCheck.c === 0) {
-    run('INSERT OR IGNORE INTO callers VALUES(?,?,?)', uid(), 'Riya Sharma', hash('1234'));
-    run('INSERT OR IGNORE INTO callers VALUES(?,?,?)', uid(), 'Amit Verma', hash('5678'));
+    run('INSERT OR IGNORE INTO callers VALUES(?,?,?)', 'caller-riya', 'Riya Sharma', hash('1234'));
+    run('INSERT OR IGNORE INTO callers VALUES(?,?,?)', 'caller-amit', 'Amit Verma', hash('5678'));
   }
 
   const leadCheck = one('SELECT COUNT(*) as c FROM leads');
@@ -486,9 +486,50 @@ const send = (res, c, d, t = 'application/json', h = {}) => {
 
 const ip = req => (((req.headers && req.headers['x-forwarded-for']) || (req.socket && req.socket.remoteAddress) || '127.0.0.1')).split(',')[0].trim();
 const cookie = (req, n) => (((req.headers && (req.headers.cookie || req.headers.Cookie)) || '').split(/;\s*/).find(c => c.startsWith(n + '=')) || '').slice(n.length + 1);
+
+const SESSION_SECRET = E.SESSION_SECRET || (ADMIN + '_lko_estate_secure_secret_2026_x9');
+
+function signSession(data) {
+  const payload = Buffer.from(JSON.stringify(data)).toString('base64url');
+  const sig = crypto.createHmac('sha256', SESSION_SECRET).update(payload).digest('base64url');
+  return `${payload}.${sig}`;
+}
+
+function verifySession(tokenStr) {
+  if (!tokenStr || typeof tokenStr !== 'string') return null;
+  const dotIndex = tokenStr.lastIndexOf('.');
+  if (dotIndex === -1) return null;
+  const payload = tokenStr.slice(0, dotIndex);
+  const sig = tokenStr.slice(dotIndex + 1);
+  if (!payload || !sig) return null;
+  const expectedHmac = crypto.createHmac('sha256', SESSION_SECRET).update(payload).digest('base64url');
+  if (sig.length !== expectedHmac.length) return null;
+  if (!crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expectedHmac))) return null;
+  try {
+    const data = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
+    if (data.exp && data.exp < Date.now()) return null;
+    return data;
+  } catch {
+    return null;
+  }
+}
+
 const session = req => {
   const t = cookie(req, 'lko');
-  return t ? one('SELECT * FROM sessions WHERE token=? AND expires>?', sha(t), Date.now()) : null;
+  if (!t) return null;
+  const verified = verifySession(t);
+  if (verified && verified.role) {
+    return {
+      role: verified.role,
+      caller_id: verified.caller_id || '',
+      name: verified.name || (verified.role === 'admin' ? 'Owner / Admin' : '')
+    };
+  }
+  try {
+    return one('SELECT * FROM sessions WHERE token=? AND expires>?', sha(t), Date.now());
+  } catch {
+    return null;
+  }
 };
 
 const callsMap = () => {
@@ -684,8 +725,16 @@ async function handle(req, res) {
 
     if (!s) return send(res, 401, { error: 'Naam ya PIN/Password galat hai' });
 
-    const tok = crypto.randomBytes(32).toString('hex');
-    run('INSERT INTO sessions VALUES(?,?,?,?)', sha(tok), s.role, s.caller_id, Date.now() + 6048e5);
+    const tok = signSession({
+      role: s.role,
+      caller_id: s.caller_id || '',
+      name: s.name,
+      exp: Date.now() + 6048e5
+    });
+
+    try {
+      run('INSERT OR REPLACE INTO sessions VALUES(?,?,?,?)', sha(tok), s.role, s.caller_id || '', Date.now() + 6048e5);
+    } catch {}
 
     const isSecure = req.headers['x-forwarded-proto'] === 'https' || isVercel;
     return send(
@@ -700,7 +749,9 @@ async function handle(req, res) {
   // Auth Logout
   if (p === '/api/logout') {
     const t = cookie(req, 'lko');
-    if (t) run('DELETE FROM sessions WHERE token=?', sha(t));
+    if (t) {
+      try { run('DELETE FROM sessions WHERE token=?', sha(t)); } catch {}
+    }
     return send(res, 200, { ok: true }, 'application/json', {
       'Set-Cookie': 'lko=; HttpOnly; Path=/; Max-Age=0'
     });
@@ -710,15 +761,37 @@ async function handle(req, res) {
   if (p === '/api/me') {
     const s = session(req);
     if (!s) return send(res, 401, { error: 'not_authenticated' });
-    const c = s.caller_id && one('SELECT name FROM callers WHERE id=?', s.caller_id);
-    return send(res, 200, { role: s.role, name: c ? c.name : 'Owner / Admin', callerId: s.caller_id });
+    let callerName = s.name;
+    if (!callerName && s.caller_id) {
+      try {
+        const c = one('SELECT name FROM callers WHERE id=?', s.caller_id);
+        if (c) callerName = c.name;
+      } catch {}
+    }
+    return send(res, 200, {
+      role: s.role,
+      name: callerName || (s.role === 'admin' ? 'Owner / Admin' : 'Telecaller'),
+      callerId: s.caller_id || ''
+    });
   }
 
   // Caller Panel API Endpoints
   if (p.startsWith('/api/caller/')) {
     const s = session(req);
-    const c = s && s.role === 'caller' && one('SELECT * FROM callers WHERE id=?', s.caller_id);
-    if (!c) return send(res, 401, { error: 'Login required as telecaller' });
+    if (!s || s.role !== 'caller') return send(res, 401, { error: 'Login required as telecaller' });
+
+    let c = s.caller_id ? one('SELECT * FROM callers WHERE id=?', s.caller_id) : null;
+    if (!c && s.name) {
+      c = one('SELECT * FROM callers WHERE lower(name)=?', s.name.trim().toLowerCase());
+    }
+    if (!c) {
+      const cid = s.caller_id || 'caller-' + clean(s.name).toLowerCase().replace(/[^a-z0-9]/g, '');
+      try {
+        run('INSERT OR IGNORE INTO callers VALUES(?,?,?)', cid, s.name, hash('1234'));
+        c = one('SELECT * FROM callers WHERE id=? OR lower(name)=?', cid, s.name.trim().toLowerCase());
+      } catch {}
+    }
+    if (!c) return send(res, 401, { error: 'Telecaller account not found' });
 
     if (p === '/api/caller/leads') {
       const m = callsMap();
