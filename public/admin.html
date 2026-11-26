@@ -1240,9 +1240,6 @@
         console.error('Failed to load properties:', e);
       }
     }
-        console.error('Failed to load properties:', e);
-      }
-    }
 
     function renderPropertiesAdmin() {
       const container = document.getElementById('adminPropertiesContainer');
@@ -1768,12 +1765,6 @@
     async function exportCSV() {
       const res = await authFetch('/api/admin/export');
       const blob = await res.blob();
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `lucknow_estate_leads_${new Date().toISOString().slice(0,10)}.csv`;
-      a.click();
-    }
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
