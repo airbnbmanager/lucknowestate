@@ -79,13 +79,62 @@ CREATE TABLE IF NOT EXISTS sessions(
   caller_id TEXT,
   expires INTEGER
 );
+CREATE TABLE IF NOT EXISTS properties(
+  id TEXT PRIMARY KEY,
+  title TEXT,
+  slug TEXT,
+  type TEXT,
+  category TEXT,
+  location TEXT,
+  area TEXT,
+  config TEXT,
+  price TEXT,
+  price_num INTEGER,
+  emi TEXT,
+  status TEXT,
+  badge TEXT,
+  featured INTEGER DEFAULT 1,
+  image TEXT,
+  gallery TEXT,
+  video TEXT,
+  highlights TEXT,
+  created_at TEXT
+);
 CREATE INDEX IF NOT EXISTS i1 ON leads(assigned_to);
 CREATE INDEX IF NOT EXISTS i2 ON calls(lead_id);
+CREATE INDEX IF NOT EXISTS i3 ON properties(category);
 `);
 
 const q = (s, ...a) => db.prepare(s).all(...a);
 const one = (s, ...a) => db.prepare(s).get(...a);
 const run = (s, ...a) => db.prepare(s).run(...a);
+
+const P_OBJ = r => {
+  let gallery = [];
+  let highlights = [];
+  try { gallery = JSON.parse(r.gallery || '[]'); } catch { gallery = r.gallery ? [r.gallery] : []; }
+  try { highlights = JSON.parse(r.highlights || '[]'); } catch { highlights = r.highlights ? r.highlights.split(',').map(s=>s.trim()) : []; }
+  return {
+    id: r.id,
+    title: r.title,
+    slug: r.slug,
+    type: r.type,
+    category: r.category,
+    location: r.location,
+    area: r.area,
+    config: r.config,
+    price: r.price,
+    priceNum: r.price_num,
+    emi: r.emi,
+    status: r.status,
+    badge: r.badge,
+    featured: Boolean(r.featured),
+    image: r.image,
+    gallery,
+    video: r.video || '',
+    highlights
+  };
+};
 
 const sha = s => crypto.createHash('sha256').update(String(s)).digest('hex');
 const hash = pin => {
@@ -239,6 +288,7 @@ const PROPERTIES = [
       'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
       'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80'
     ],
+    video: 'https://www.youtube.com/watch?v=F3z_Zc-E0Bw',
     highlights: ['Private Landscaped Lawn', 'Double Height Living Room', 'Clubhouse & Pool Access', 'Near Lulu Mall & Medanta', 'Immediate Registry']
   },
   {
@@ -261,6 +311,7 @@ const PROPERTIES = [
       'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80',
       'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80'
     ],
+    video: 'https://www.youtube.com/watch?v=1V_4-4P1JrA',
     highlights: ['40ft & 30ft Wide Damar Roads', 'Underground Electricity & Drainage', 'Boundary Gated Community with CCTV', 'SBI & HDFC Loan Approved', '10 Min to HCL IT City']
   },
   {
@@ -283,6 +334,7 @@ const PROPERTIES = [
       'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=80',
       'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=80'
     ],
+    video: 'https://www.youtube.com/watch?v=k5lqD2w6qYg',
     highlights: ['Infinity Pool on Rooftop', 'Walking distance from Ekana Cricket Stadium', 'Next to Phoenix Palassio', '3-Tier Biometric Security', 'Pre-Certified Green Building']
   },
   {
@@ -305,6 +357,7 @@ const PROPERTIES = [
       'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
       'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80'
     ],
+    video: 'https://www.youtube.com/watch?v=5z_oH1b0eKs',
     highlights: ['Dedicated Covered Parking with Lift', 'Italian Marble Flooring', '100% Power Backup', '3 Min to Medanta Super-specialty', 'Ready Registry']
   },
   {
@@ -326,6 +379,7 @@ const PROPERTIES = [
     gallery: [
       'https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=1200&q=80'
     ],
+    video: 'https://www.youtube.com/watch?v=7p4g8aB0yX4',
     highlights: ['150ft Wide Main Highway Frontage', 'Glass Capsule Lifts & Escalators', 'High Footfall Catchment', 'Ideal for Clinics, Banks & Brands', 'RERA Registered']
   },
   {
@@ -347,9 +401,26 @@ const PROPERTIES = [
     gallery: [
       'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80'
     ],
+    video: 'https://www.youtube.com/watch?v=8q_rF1x6q_o',
     highlights: ['Well Planned Township Infrastructure', 'Near SGPGI & Shaheed Path', 'Wide Tree-Lined Avenues', 'Gated Security 24x7', 'Direct Registry & Possession']
   }
 ];
+
+// Ensure initial properties exist in database
+try {
+  const propCheck = one('SELECT COUNT(*) as c FROM properties');
+  if (!propCheck || propCheck.c === 0) {
+    for (const p of PROPERTIES) {
+      run(
+        `INSERT OR IGNORE INTO properties(id, title, slug, type, category, location, area, config, price, price_num, emi, status, badge, featured, image, gallery, video, highlights, created_at)
+         VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+        p.id, p.title, p.slug, p.type, p.category, p.location, p.area, p.config, p.price, p.priceNum, p.emi, p.status, p.badge, p.featured ? 1 : 0, p.image, JSON.stringify(p.gallery || []), p.video || '', JSON.stringify(p.highlights || []), new Date().toISOString()
+      );
+    }
+  }
+} catch (e) {
+  console.error('Properties init check:', e);
+}
 
 const OUT = {
   'Phone nahi uthaya': 'contacted',
@@ -513,6 +584,14 @@ async function handle(req, res) {
 
   // Public Properties Catalog
   if (p === '/api/properties') {
+    try {
+      const list = q('SELECT * FROM properties ORDER BY featured DESC, created_at DESC');
+      if (list && list.length > 0) {
+        return send(res, 200, list.map(P_OBJ));
+      }
+    } catch (e) {
+      console.error('Fetch properties db error:', e);
+    }
     return send(res, 200, PROPERTIES);
   }
 
@@ -757,6 +836,66 @@ async function handle(req, res) {
       run("UPDATE leads SET assigned_to='' WHERE assigned_to=?", id);
       run('DELETE FROM sessions WHERE caller_id=?', id);
       run('DELETE FROM callers WHERE id=?', id);
+      return send(res, 200, { ok: true });
+    }
+
+    // Property Catalog Management Endpoints
+    if (M === 'POST' && p === '/api/admin/properties') {
+      const id = 'prop-' + Date.now();
+      const title = clean(b.title).trim();
+      if (!title) return send(res, 400, { error: 'Property title required' });
+      const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 80);
+      const category = ['plot', 'villa', 'flat', 'commercial'].includes(clean(b.category)) ? clean(b.category) : 'plot';
+      const type = clean(b.type) || (category === 'plot' ? 'Plot' : category === 'villa' ? 'Ghar / Villa' : category === 'flat' ? 'Flat' : 'Commercial');
+      const location = clean(b.location) || 'Lucknow';
+      const area = clean(b.area) || '1,000 sq.ft';
+      const config = clean(b.config) || 'Residential';
+      const price = clean(b.price) || 'Price on Request';
+      const price_num = +b.priceNum || +b.price_num || 0;
+      const emi = clean(b.emi) || '';
+      const status = clean(b.status) || 'Ready to Move';
+      const badge = clean(b.badge) || 'Verified';
+      const image = clean(b.image) || 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80';
+      const gallery = JSON.stringify(Array.isArray(b.gallery) ? b.gallery : (clean(b.gallery) ? clean(b.gallery).split(/[\n,]+/).map(s=>s.trim()).filter(Boolean) : [image]));
+      const video = clean(b.video) || '';
+      const highlights = JSON.stringify(Array.isArray(b.highlights) ? b.highlights : (clean(b.highlights) ? clean(b.highlights).split(/[\n,]+/).map(s=>s.trim()).filter(Boolean) : []));
+
+      run(
+        `INSERT INTO properties(id, title, slug, type, category, location, area, config, price, price_num, emi, status, badge, featured, image, gallery, video, highlights, created_at)
+         VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+        id, title, slug, type, category, location, area, config, price, price_num, emi, status, badge, 1, image, gallery, video, highlights, new Date().toISOString()
+      );
+      return send(res, 200, { ok: true, id });
+    }
+
+    if (M === 'POST' && p === '/api/admin/properties/edit') {
+      const id = clean(b.id);
+      if (!id) return send(res, 400, { error: 'Property id required' });
+      const title = clean(b.title).trim();
+      const category = ['plot', 'villa', 'flat', 'commercial'].includes(clean(b.category)) ? clean(b.category) : 'plot';
+      const type = clean(b.type) || (category === 'plot' ? 'Plot' : category === 'villa' ? 'Ghar / Villa' : category === 'flat' ? 'Flat' : 'Commercial');
+      const location = clean(b.location) || 'Lucknow';
+      const area = clean(b.area) || '1,000 sq.ft';
+      const config = clean(b.config) || 'Residential';
+      const price = clean(b.price) || 'Price on Request';
+      const price_num = +b.priceNum || +b.price_num || 0;
+      const emi = clean(b.emi) || '';
+      const status = clean(b.status) || 'Ready to Move';
+      const badge = clean(b.badge) || 'Verified';
+      const image = clean(b.image);
+      const gallery = JSON.stringify(Array.isArray(b.gallery) ? b.gallery : (clean(b.gallery) ? clean(b.gallery).split(/[\n,]+/).map(s=>s.trim()).filter(Boolean) : [image]));
+      const video = clean(b.video) || '';
+      const highlights = JSON.stringify(Array.isArray(b.highlights) ? b.highlights : (clean(b.highlights) ? clean(b.highlights).split(/[\n,]+/).map(s=>s.trim()).filter(Boolean) : []));
+
+      run(
+        `UPDATE properties SET title=?, type=?, category=?, location=?, area=?, config=?, price=?, price_num=?, emi=?, status=?, badge=?, image=?, gallery=?, video=?, highlights=? WHERE id=?`,
+        title, type, category, location, area, config, price, price_num, emi, status, badge, image, gallery, video, highlights, id
+      );
+      return send(res, 200, { ok: true });
+    }
+
+    if (M === 'POST' && p === '/api/admin/properties/delete') {
+      run('DELETE FROM properties WHERE id=?', clean(b.id));
       return send(res, 200, { ok: true });
     }
 
