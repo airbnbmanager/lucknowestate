@@ -479,6 +479,8 @@ const send = (res, c, d, t = 'application/json', h = {}) => {
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'same-origin',
     'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Auth-Token, Cookie',
+    'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
     ...h
   });
   res.end(typeof d === 'string' || Buffer.isBuffer(d) ? d : JSON.stringify(d));
@@ -515,7 +517,20 @@ function verifySession(tokenStr) {
 }
 
 const session = req => {
-  const t = cookie(req, 'lko');
+  let t = '';
+  const auth = (req.headers && (req.headers.authorization || req.headers.Authorization)) || '';
+  if (auth.startsWith('Bearer ')) {
+    t = auth.slice(7).trim();
+  } else if (auth && !auth.includes(' ')) {
+    t = auth.trim();
+  }
+  if (!t && req.headers && (req.headers['x-auth-token'] || req.headers['x-token'])) {
+    t = req.headers['x-auth-token'] || req.headers['x-token'];
+  }
+  if (!t) {
+    t = cookie(req, 'lko');
+  }
+
   if (!t) return null;
   const verified = verifySession(t);
   if (verified && verified.role) {
@@ -740,7 +755,7 @@ async function handle(req, res) {
     return send(
       res,
       200,
-      { ok: true, role: s.role, name: s.name },
+      { ok: true, role: s.role, name: s.name, token: tok },
       'application/json',
       { 'Set-Cookie': `lko=${tok}; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800${isSecure ? '; Secure' : ''}` }
     );

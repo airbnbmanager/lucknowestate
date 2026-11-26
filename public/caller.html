@@ -467,9 +467,21 @@
     const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
     // Check Auth on load
+    function authFetch(url, options = {}) {
+      const token = localStorage.getItem('lko_caller_token') || '';
+      const headers = Object.assign({}, options.headers || {});
+      if (token && !headers['Authorization']) {
+        headers['Authorization'] = 'Bearer ' + token;
+      }
+      return fetch(url, Object.assign({}, options, {
+        credentials: 'include',
+        headers
+      }));
+    }
+
     async function init() {
       try {
-        const res = await fetch('/api/me');
+        const res = await authFetch('/api/me');
         if (res.ok) {
           currentUser = await res.json();
           if (currentUser.role === 'caller') {
@@ -498,12 +510,14 @@
         const res = await fetch('/api/login', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
           body: JSON.stringify({ role: 'caller', name, password: pin })
         });
 
         if (res.ok) {
           const data = await res.json();
           currentUser = data;
+          if (data.token) localStorage.setItem('lko_caller_token', data.token);
           document.getElementById('userName').textContent = data.name;
           document.getElementById('authView').style.display = 'none';
           document.getElementById('crmView').style.display = 'block';
@@ -518,15 +532,19 @@
     }
 
     async function logout() {
-      await fetch('/api/logout');
+      localStorage.removeItem('lko_caller_token');
+      await authFetch('/api/logout');
       currentUser = null;
       showLogin();
     }
 
     async function loadLeads() {
       try {
-        const res = await fetch('/api/caller/leads');
-        if (res.status === 401) return showLogin();
+        const res = await authFetch('/api/caller/leads');
+        if (res.status === 401) {
+          localStorage.removeItem('lko_caller_token');
+          return showLogin();
+        }
         allLeads = await res.json();
         updateStats();
         filterAndRender();
@@ -725,7 +743,7 @@
       const next = document.getElementById('modalNextDate').value;
 
       try {
-        const res = await fetch('/api/caller/call', {
+        const res = await authFetch('/api/caller/call', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ id, outcome, note, next })
