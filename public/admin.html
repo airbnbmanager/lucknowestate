@@ -293,8 +293,11 @@
     }
 
     @media (max-width: 768px) {
-      .funnel-ribbon { grid-template-columns: repeat(2, 1fr); }
-      .header-actions { flex-wrap: wrap; }
+      header { padding: 12px 14px; flex-direction: column; align-items: flex-start; gap: 10px; }
+      .header-actions { width: 100%; justify-content: flex-start; flex-wrap: wrap; gap: 6px; }
+      main { padding: 0 12px; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .funnel-ribbon { grid-template-columns: repeat(2, 1fr); gap: 8px; }
     }
   </style>
 </head>
@@ -429,7 +432,7 @@
     </div>
 
     <!-- Marketing Attribution & Follow-up Due Row -->
-    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap:24px;">
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:24px;">
       <div>
         <div class="section-bar" style="margin-top:0;">
           <h3>🌐 Marketing Source Attribution</h3>
