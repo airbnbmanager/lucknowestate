@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+  
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    width: 1200px;
+    height: 630px;
+    background: #061711;
+    background-image: 
+      radial-gradient(circle at 90% 10%, rgba(226, 194, 110, 0.16) 0%, transparent 45%),
+      radial-gradient(circle at 10% 90%, rgba(34, 197, 94, 0.12) 0%, transparent 45%),
+      linear-gradient(135deg, #05140f 0%, #092118 45%, #05120e 100%);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 55px 70px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Fine Architectural Border */
+  .border-outer {
+    position: absolute;
+    inset: 18px;
+    border: 1px solid rgba(226, 194, 110, 0.28);
+    border-radius: 20px;
+    pointer-events: none;
+  }
+  .border-inner {
+    position: absolute;
+    inset: 24px;
+    border: 1px solid rgba(226, 194, 110, 0.12);
+    border-radius: 16px;
+    pointer-events: none;
+  }
+  .corner-accent {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 2px solid #e2c26e;
+  }
+  .c-tl { top: 22px; left: 22px; border-right: none; border-bottom: none; }
+  .c-tr { top: 22px; right: 22px; border-left: none; border-bottom: none; }
+  .c-bl { bottom: 22px; left: 22px; border-right: none; border-top: none; }
+  .c-br { bottom: 22px; right: 22px; border-left: none; border-top: none; }
+
+  /* Header */
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 2;
+  }
+  .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  .brand-logo-img {
+    width: 72px;
+    height: 72px;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.4));
+  }
+  .brand-names {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .brand-main {
+    font-family: 'Cinzel', serif;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    background: linear-gradient(135deg, #ffffff 40%, #e2c26e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+  }
+  .brand-sub {
+    font-size: 12.5px;
+    letter-spacing: 4px;
+    color: #e2c26e;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .live-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    padding: 10px 22px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #4ade80;
+    letter-spacing: 0.8px;
+    backdrop-filter: blur(8px);
+  }
+  .live-pulse {
+    width: 8px;
+    height: 8px;
+    background: #22c55e;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #22c55e;
+  }
+
+  /* Center Content & Tagline */
+  .content-center {
+    z-index: 2;
+    margin: 10px 0;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #e2c26e;
+    margin-bottom: 12px;
+  }
+  .headline-main {
+    font-family: 'Cinzel', serif;
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.15;
+    color: #ffffff;
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+  }
+  .headline-main span {
+    background: linear-gradient(135deg, #fcedc9 0%, #e2c26e 50%, #bf9735 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .tagline-sub {
+    font-size: 21px;
+    color: #d1d5db;
+    font-weight: 400;
+    line-height: 1.45;
+    max-width: 950px;
+  }
+  .tagline-sub strong {
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  /* Trust Metric Badges */
+  .metrics-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    z-index: 2;
+  }
+  .metric-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(226, 194, 110, 0.2);
+    border-radius: 14px;
+    padding: 14px 18px;
+    backdrop-filter: blur(12px);
+  }
+  .metric-val {
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fcedc9;
+    margin-bottom: 3px;
+  }
+  .metric-lbl {
+    font-size: 12px;
+    color: #9ca3af;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* Footer Row */
+  .footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 16px;
+    z-index: 2;
+  }
+  .corridor-pills {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 13px;
+    color: #cbd5e1;
+  }
+  .corridor-pills b {
+    color: #e2c26e;
+    font-weight: 700;
+  }
+  .phone-cta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #e2c26e 0%, #bf9735 100%);
+    color: #061711;
+    font-weight: 800;
+    font-size: 15px;
+    padding: 10px 24px;
+    border-radius: 999px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 16px rgba(226, 194, 110, 0.3);
+  }
+</style>
+</head>
+<body>
+  <div class="border-outer"></div>
+  <div class="border-inner"></div>
+  <div class="corner-accent c-tl"></div>
+  <div class="corner-accent c-tr"></div>
+  <div class="corner-accent c-bl"></div>
+  <div class="corner-accent c-br"></div>
+
+  <!-- Header -->
+  <div class="header-row">
+    <div class="brand-group">
+      <img src="public/logo.svg" class="brand-logo-img" alt="Lucknow Estate">
+      <div class="brand-names">
+        <div class="brand-main">LUCKNOW ESTATE</div>
+        <div class="brand-sub">PRIME TOWNSHIPS & PROPERTIES</div>
+      </div>
+    </div>
+    <div class="live-badge">
+      <div class="live-pulse"></div>
+      DIRECT DEVELOPER INVENTORY
+    </div>
+  </div>
+
+  <!-- Main Headline & Tagline -->
+  <div class="content-center">
+    <div class="eyebrow">
+      <span>✦</span> RERA & LDA VERIFIED BELTS &bull; ZERO BUYER BROKERAGE
+    </div>
+    <h1 class="headline-main">
+      The Gold Standard of <span>Lucknow Real Estate</span>
+    </h1>
+    <p class="tagline-sub">
+      Premier residential plots & luxury gated townships across <strong>Sultanpur Road</strong> & <strong>Kisan Path</strong>. 100% mutation record, 40ft–60ft wide damar roads, and instant registry.
+    </p>
+  </div>
+
+  <!-- Trust Metrics Strip -->
+  <div class="metrics-strip">
+    <div class="metric-card">
+      <div class="metric-val">100% Record</div>
+      <div class="metric-lbl">Dakhil-Kharij Mutation</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val">100+ Acres</div>
+      <div class="metric-lbl">Delivered Townships</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val">₹18 Lakhs*</div>
+      <div class="metric-lbl">Starting Budget Tier</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val">Bank Loans</div>
+      <div class="metric-lbl">SBI & HDFC Approved</div>
+    </div>
+  </div>
+
+  <!-- Footer Info -->
+  <div class="footer-row">
+    <div class="corridor-pills">
+      <b>Key Corridors:</b> Sultanpur Road &bull; Kisan Path &bull; Shaheed Path &bull; Gomti Nagar Ext.
+    </div>
+    <div class="phone-cta">
+      Direct Advisory: +91 94152 02258
+    </div>
+  </div>
+</body>
+</html>

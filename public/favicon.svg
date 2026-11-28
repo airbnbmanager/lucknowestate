@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="leGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBF0D9"/>
+      <stop offset="25%" stop-color="#E2C26E"/>
+      <stop offset="60%" stop-color="#BF9735"/>
+      <stop offset="85%" stop-color="#9C7419"/>
+      <stop offset="100%" stop-color="#E9CB7E"/>
+    </linearGradient>
+    <linearGradient id="leBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E291F"/>
+      <stop offset="50%" stop-color="#081A13"/>
+      <stop offset="100%" stop-color="#040D09"/>
+    </linearGradient>
+    <filter id="leGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Rounded Shield Container -->
+  <rect x="5" y="5" width="110" height="110" rx="26" fill="url(#leBg)" stroke="url(#leGold)" stroke-width="1.5" stroke-opacity="0.8"/>
+  <rect x="9" y="9" width="102" height="102" rx="22" fill="none" stroke="url(#leGold)" stroke-width="0.7" stroke-opacity="0.35" stroke-dasharray="4 2.5"/>
+
+  <!-- Top Crown / Royal Finial Motif -->
+  <path d="M60 16 L65 24 L55 24 Z" fill="url(#leGold)"/>
+  <circle cx="60" cy="14" r="1.8" fill="url(#leGold)"/>
+  <circle cx="51" cy="18" r="1.2" fill="url(#leGold)" opacity="0.8"/>
+  <circle cx="69" cy="18" r="1.2" fill="url(#leGold)" opacity="0.8"/>
+
+  <!-- Architectural Awadh Grand Arch -->
+  <!-- Outer Arch Rib -->
+  <path d="M30 92 V54 C30 36 42 26 60 26 C78 26 90 36 90 54 V92" fill="none" stroke="url(#leGold)" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Inner Arch Tracery -->
+  <path d="M37 92 V55 C37 41 46 33 60 33 C74 33 83 41 83 55 V92" fill="none" stroke="url(#leGold)" stroke-width="0.9" stroke-opacity="0.5"/>
+
+  <!-- Interlocking Monogram L & E -->
+  <!-- Letter L (Bold Architectural Upright & Base) -->
+  <path d="M44 45 V81 H66" fill="none" stroke="url(#leGold)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Letter E (Refined Horizontal Bars and Vertical Stem) -->
+  <path d="M74 53 H56 V63 H70 M56 63 V81 H76" fill="none" stroke="url(#leGold)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Base Foundation Pedestal -->
+  <line x1="24" y1="92" x2="96" y2="92" stroke="url(#leGold)" stroke-width="2" stroke-linecap="round"/>
+  <line x1="32" y1="96" x2="88" y2="96" stroke="url(#leGold)" stroke-width="1" stroke-opacity="0.6"/>
+  <circle cx="60" cy="96" r="1.5" fill="url(#leGold)"/>
+</svg>
