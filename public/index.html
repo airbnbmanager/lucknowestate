@@ -1645,6 +1645,64 @@
       padding: 22px;
       box-shadow: var(--shadow-sm);
     }
+
+    /* Corporate HQ & Experience Lounge */
+    .hq-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      margin-top: 24px;
+    }
+    .hq-info {
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hq-visual {
+      background: linear-gradient(180deg, #0f241d 0%, #16382c 100%);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: 380px;
+      overflow: hidden;
+    }
+    .hq-visual img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.88;
+    }
+    .hq-visual-overlay {
+      position: relative;
+      z-index: 2;
+      padding: 28px;
+      background: linear-gradient(to top, rgba(15,36,29,0.96) 0%, rgba(15,36,29,0.55) 75%, transparent 100%);
+      color: #ffffff;
+    }
+    .hq-amenity-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #f8faf9;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--primary);
+    }
+    @media (max-width: 900px) {
+      .hq-card { grid-template-columns: 1fr; }
+      .hq-info { padding: 22px; }
+      .hq-visual { min-height: 280px; }
+    }
   </style>
 </head>
 <body>
@@ -1655,8 +1713,9 @@
       Lucknow Estate &bull; Verified Title Searches &bull; Direct Developer Inventory &bull; Zero Buyer Brokerage
     </div>
     <div class="utility-contact">
-      <span>Direct Line: <a href="tel:+919454470872">+91 94544 70872</a></span>
-      <span>Office: Vibhuti Khand, Gomti Nagar</span>
+      <span>Desk: <a href="tel:05224309872" style="color:inherit; text-decoration:none;">0522 430 9872</a></span>
+      <span>Direct: <a href="tel:+919454470872" style="color:inherit; text-decoration:none;">+91 94544 70872</a></span>
+      <span>Office: Kathauta Jheel, Gomti Nagar</span>
     </div>
   </div>
 
@@ -1679,8 +1738,8 @@
         <span style="background:#15803d; color:#fff; font-size:9.5px; font-weight:800; padding:1px 6px; border-radius:10px; letter-spacing:0.04em;">LIVE</span>
       </a>
       <a href="#townships">Townships</a>
+      <a href="#corporate-hq">Office &amp; HQ</a>
       <a href="#channel-partner">Channel Partner</a>
-      <a href="#calculator">EMI Tool</a>
       <a href="#reviews">Reviews</a>
     </nav>
 
@@ -1716,6 +1775,7 @@
       <a href="#inventory" onclick="closeMobileMenu(); switchCategoryTab('all', document.querySelectorAll('.tab-pill')[0]);"><span class="m-icon">🏘️</span> All Listings</a>
       <a href="#plot-availability" onclick="closeMobileMenu()"><span class="m-icon">🗺️</span> Live Plot Availability Map</a>
       <a href="#townships" onclick="closeMobileMenu()"><span class="m-icon">🏡</span> Mega Townships & Corridors</a>
+      <a href="#corporate-hq" onclick="closeMobileMenu()"><span class="m-icon">🏢</span> Corporate HQ (Gomti Nagar)</a>
       <a href="#channel-partner" onclick="closeMobileMenu()"><span class="m-icon">🤝</span> Channel Partner (Brokers)</a>
 
       <div class="mobile-drawer-divider" style="margin-top:8px;">Tools & Assurance</div>
@@ -1733,7 +1793,7 @@
         📞 Call Advisor: +91 94544 70872
       </a>
       <div style="font-size:11px; color:var(--text-muted); text-align:center;">
-        Vibhuti Khand, Gomti Nagar &bull; Direct Developer Pricing
+        Kathauta Jheel, Gomti Nagar &bull; Direct Developer Pricing
       </div>
     </div>
   </aside>
@@ -2195,6 +2255,107 @@
     </div>
   </section>
 
+  <!-- Corporate Headquarters & Experience Center Section -->
+  <section class="section" id="corporate-hq" style="padding-top:0;">
+    <div class="section-header" style="margin-bottom:24px;">
+      <div class="section-title-wrap">
+        <span class="section-eyebrow">Physical Presence &amp; Trust</span>
+        <h2 class="section-title">Corporate Headquarters &amp; Experience Lounge</h2>
+        <p class="section-desc">Visit our state-of-the-art office in Gomti Nagar for master-plan previews, original title deeds audit, and complimentary site visit cab pickup.</p>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="display:inline-flex; align-items:center; gap:6px; background:#f0fdf4; color:#15803d; border:1px solid #bbf7d0; font-size:12px; font-weight:700; padding:5px 12px; border-radius:20px;">
+          <span style="width:7px; height:7px; border-radius:50%; background:#15803d; display:inline-block;"></span>
+          Open Today: 10:00 AM – 7:30 PM
+        </span>
+      </div>
+    </div>
+
+    <div class="hq-card">
+      <div class="hq-info">
+        <div>
+          <div style="display:inline-flex; align-items:center; gap:8px; background:#fef3c7; color:#92400e; font-size:11.5px; font-weight:800; padding:4px 10px; border-radius:6px; margin-bottom:12px; letter-spacing:0.04em;">
+            🏛️ LUCKNOW PRINCIPAL OFFICE
+          </div>
+          <h3 style="font-family:'Cinzel',serif; font-size:22px; color:var(--primary); margin-bottom:10px; letter-spacing:0.02em;">
+            Lucknow Estate Corporate Center
+          </h3>
+          <p style="font-size:14px; color:var(--text-secondary); line-height:1.6; margin-bottom:18px;">
+            📍 <b>Address:</b> 2/540, Infront of Kathauta Jheel, Vikalp Khand, Gomti Nagar, Lucknow, Uttar Pradesh &bull; 226028<br>
+            📌 <b>Google Plus Code:</b> <span style="font-family:monospace; background:#f1f5f9; padding:2px 6px; border-radius:4px;">V28M+5Q Lucknow, UP</span>
+          </p>
+
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:12px; margin-bottom:24px;">
+            <div class="hq-amenity-pill">
+              <span style="font-size:18px;">🚗</span>
+              <div>
+                <b>Free Luxury Cab Pickup</b>
+                <div style="font-size:11.5px; color:var(--text-muted);">Complimentary pickup &amp; drop for site visits</div>
+              </div>
+            </div>
+            <div class="hq-amenity-pill">
+              <span style="font-size:18px;">📑</span>
+              <div>
+                <b>Registry &amp; Mutation Lounge</b>
+                <div style="font-size:11.5px; color:var(--text-muted);">Physical inspection of Khatauni &amp; 143 deeds</div>
+              </div>
+            </div>
+            <div class="hq-amenity-pill">
+              <span style="font-size:18px;">☕</span>
+              <div>
+                <b>Client Advisory Lounge</b>
+                <div style="font-size:11.5px; color:var(--text-muted);">Private consultation over high-tea &amp; coffee</div>
+              </div>
+            </div>
+            <div class="hq-amenity-pill">
+              <span style="font-size:18px;">🏦</span>
+              <div>
+                <b>Institutional Loan Desk</b>
+                <div style="font-size:11.5px; color:var(--text-muted);">Instant pre-approval: SBI, HDFC, ICICI, PNB</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:16px;">
+            <a href="https://www.google.com/maps/search/?api=1&query=Kathauta+Jheel+Vikalp+Khand+Gomti+Nagar+Lucknow" target="_blank" class="btn btn-primary" style="display:inline-flex; align-items:center; gap:8px;">
+              <span>📍 Get Directions on Google Maps</span>
+            </a>
+            <a href="https://wa.me/919454470872?text=Namaste,%20mujhe%20Gomti%20Nagar%20corporate%20office%20visit%20karna%20hai%20aur%20site%20visit%20ke%20liye%20cab%20pickup%20chahiye" target="_blank" class="btn btn-whatsapp" style="display:inline-flex; align-items:center; gap:8px;">
+              <span>💬 Book Free Cab Pickup</span>
+            </a>
+            <a href="tel:05224309872" class="btn btn-outline" style="display:inline-flex; align-items:center; gap:8px;">
+              <span>📞 Landline: 0522 430 9872</span>
+            </a>
+          </div>
+          <div style="font-size:12px; color:var(--text-muted);">
+            Office Timings: 10:00 AM – 7:30 PM (All 7 Days Open) &bull; Ample Valet Parking Available
+          </div>
+        </div>
+      </div>
+
+      <div class="hq-visual">
+        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80" alt="Lucknow Estate Corporate Headquarters Building Gomti Nagar">
+        <div class="hq-visual-overlay">
+          <div style="font-size:11px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:#fef3c7; margin-bottom:4px;">
+            GOMTI NAGAR EXPERIENCE CENTER
+          </div>
+          <h4 style="font-family:'Cinzel',serif; font-size:18px; margin-bottom:6px; color:#ffffff;">
+            2/540 Vikalp Khand, Opp. Kathauta Jheel
+          </h4>
+          <p style="font-size:12.5px; color:#cbd5e1; line-height:1.5; margin-bottom:12px;">
+            State-of-the-art infrastructure hosting over 20+ senior property advisors, legal documentation experts, and township planning architects.
+          </p>
+          <div style="display:flex; gap:16px; font-size:11.5px; color:#e2e8f0; font-weight:600;">
+            <span>★ 4.9/5 Rating (248+ Reviews)</span>
+            <span>• 100% Verified Titles</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Process & Conveyance Section -->
   <section class="section" id="process" style="padding-top:0;">
     <div class="section-header" style="margin-bottom:32px;">
@@ -2348,9 +2509,9 @@
         <p style="line-height:1.7; margin-bottom:18px; color:#cbd5e1;">
           Lucknow's premier real estate consultancy for high-value residential developments, gated plotted communities, and builder inventory. Uncompromised legal diligence and zero buyer brokerage.
         </p>
-        <p style="font-size:13px;">
-          📍 <b>Headquarters:</b> Vibhuti Khand, Gomti Nagar, Lucknow, Uttar Pradesh &bull; 226010<br>
-          📞 <b>Advisory Desk:</b> <a href="tel:+919454470872" style="color:#ffffff; text-decoration:none;">+91 94544 70872</a>
+        <p style="font-size:13px; line-height:1.7;">
+          📍 <b>Headquarters:</b> 2/540, Infront of Kathauta Jheel, Vikalp Khand, Gomti Nagar, Lucknow, UP &bull; 226028<br>
+          📞 <b>Desk:</b> <a href="tel:05224309872" style="color:#ffffff; text-decoration:none;">0522 430 9872</a> &bull; <b>Advisory:</b> <a href="tel:+919454470872" style="color:#ffffff; text-decoration:none;">+91 94544 70872</a>
         </p>
       </div>
 
