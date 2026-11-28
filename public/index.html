@@ -2965,6 +2965,7 @@
 
   <script>
     const ADVISORY_PHONE = '919415202258';
+    const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
     // Mobile Navigation Drawer Toggle
     function toggleMobileMenu() {
