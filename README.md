@@ -17,7 +17,7 @@ A production-ready real estate lead generation portal, mobile-first telecaller C
 
 ---
 
-## ✨ What's Included & Built for the Demo
+## Core Capabilities & Features Built for the Platform
 
 ### 1. 🏠 Public Luxury Real Estate Portal (`/`)
 - **Royal Lucknow Brand Identity**: Emerald forest, heritage amber, and clean architectural typography.
