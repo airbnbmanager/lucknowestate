@@ -21,7 +21,7 @@ A production-ready real estate lead generation portal, mobile-first telecaller C
 
 ### 1. 🏠 Public Luxury Real Estate Portal (`/`)
 - **Royal Lucknow Brand Identity**: Emerald forest, heritage amber, and clean architectural typography.
-- **Top Announcement & Contact Strip**: Direct WhatsApp and phone inquiry to `+91 94152 02258`.
+- **Top Announcement & Contact Strip**: Direct WhatsApp and phone inquiry to `+91 91610 65501` (Ajay Kumar Yadav).
 - **Live Search & Filter Dock**: Instant filtering by prime Lucknow locations (*Sushant Golf City, Gomti Nagar Ext., Shaheed Path, Sultanpur Road, Faizabad Road, Vrindavan Yojna*), property category (*Plots, Luxury Villas, Flats, Commercial*), and budget brackets.
 - **Curated Property Catalog**:
   1. *Royal Palms Luxury Villa* – Sushant Golf City (4 BHK Duplex, ₹1.85 Cr)
