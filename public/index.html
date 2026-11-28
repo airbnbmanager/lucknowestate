@@ -2292,12 +2292,9 @@
     </a>
 
     <nav class="desk-only">
-      <a href="#inventory">Listings</a>
-      <a href="#plot-availability" style="display:inline-flex; align-items:center; gap:5px;">
-        <span>Plot Availability</span>
-        <span style="background:#15803d; color:#fff; font-size:9.5px; font-weight:800; padding:1px 6px; border-radius:10px; letter-spacing:0.04em;">LIVE</span>
-      </a>
-      <a href="#townships">Townships</a>
+      <a href="#inventory">Verified Listings</a>
+      <a href="#townships">Townships &amp; Corridors</a>
+      <a href="#schedule-visit">Site Inspection</a>
       <a href="#corporate-hq">Office &amp; HQ</a>
       <a href="#channel-partner">Channel Partner</a>
       <a href="#reviews">Reviews</a>
@@ -2331,10 +2328,9 @@
       <button class="mobile-drawer-close" onclick="closeMobileMenu()" aria-label="Close Menu">&times;</button>
     </div>
     <div class="mobile-drawer-links">
-      <div class="mobile-drawer-divider">Inventory & Townships</div>
-      <a href="#inventory" onclick="closeMobileMenu(); switchCategoryTab('all', document.querySelectorAll('.tab-pill')[0]);"><span class="m-icon">🏘️</span> All Listings</a>
-      <a href="#plot-availability" onclick="closeMobileMenu()"><span class="m-icon">🗺️</span> Live Plot Availability Map</a>
-      <a href="#townships" onclick="closeMobileMenu()"><span class="m-icon">🏡</span> Mega Townships & Corridors</a>
+      <div class="mobile-drawer-divider">Inventory &amp; Townships</div>
+      <a href="#inventory" onclick="closeMobileMenu(); switchCategoryTab('all', document.querySelectorAll('.tab-pill')[0]);"><span class="m-icon">🏘️</span> Verified Listings</a>
+      <a href="#townships" onclick="closeMobileMenu()"><span class="m-icon">🏡</span> Mega Townships &amp; Corridors</a>
       <a href="#corporate-hq" onclick="closeMobileMenu()"><span class="m-icon">🏢</span> Corporate HQ (Gomti Nagar)</a>
       <a href="#channel-partner" onclick="closeMobileMenu()"><span class="m-icon">🤝</span> Channel Partner Network</a>
 
@@ -2437,9 +2433,9 @@
 
       <!-- Right Column: Visual Township Showcase Card -->
       <div class="hero-showcase anim-apple-card">
-        <a href="#plot-availability" class="hero-floating-badge">
+        <a href="#townships" class="hero-floating-badge">
           <span style="width:7px; height:7px; border-radius:50%; background:#22c55e; display:inline-block;"></span>
-          24 Plots Live on Kisan Path
+          Premier Gated Townships
         </a>
 
         <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=80" alt="Greenwood Gated Township Lucknow" class="hero-showcase-img">
@@ -2455,8 +2451,8 @@
           <h3>Greenwood Gated Township</h3>
           <p>Sultanpur Road &bull; Kisan Path Junction &bull; 40ft &amp; 60ft Wide Damar Roads &bull; Immediate Registry</p>
           <div class="hero-showcase-actions">
-            <a href="#plot-availability" class="btn btn-primary">
-              🗺️ Live Plot Map
+            <a href="#schedule-visit" class="btn btn-primary">
+              📑 Request Master Plan
             </a>
             <a href="https://wa.me/919161065501?text=Namaste%20Ajay%20ji,%20mujhe%20Greenwood%20Gated%20Township%20ke%20bare%20mein%20jankari%20aur%20free%20cab%20pickup%20chahiye" target="_blank" class="btn btn-whatsapp">
               🚗 Free Cab Pickup
@@ -2526,89 +2522,6 @@
     </div>
   </section>
 
-  <!-- Live Plot Availability Tracker Section -->
-  <section class="section" id="plot-availability" style="padding-top:0;">
-    <div class="plot-tracker-panel">
-      <div class="section-header" style="margin-bottom:20px;">
-        <div class="section-title-wrap">
-          <span class="section-eyebrow" style="display:inline-flex; align-items:center; gap:6px;">
-            <span class="plot-dot dot-vacant" style="width:8px; height:8px;"></span> Live Inventory Tracker
-          </span>
-          <h2 class="section-title">Plot Availability &amp; Layout Grid</h2>
-          <p class="section-desc">Real-time plot status across Lucknow's premier gated developments. Select your project and block to reserve available plots before price revisions.</p>
-        </div>
-      </div>
-
-      <!-- Filter Controls Dock -->
-      <div class="plot-filter-dock">
-        <div class="plot-select-wrap">
-          <div class="plot-filter-group">
-            <label class="plot-filter-label">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              Select Township
-            </label>
-            <select id="plotProjectFilter" class="plot-filter-select" onchange="handlePlotFilterChange()">
-              <option value="greenwood">Greenwood Gated Township (Kisan Path &amp; Sultanpur Rd)</option>
-              <option value="awadh-greens">Awadh Greens Eco Valley (Faizabad Road Highway)</option>
-              <option value="eco-palms">Eco Palms Residency (Raebareli Road &amp; SGPGI)</option>
-            </select>
-          </div>
-
-          <div class="plot-filter-group">
-            <label class="plot-filter-label">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-              Sector / Block
-            </label>
-            <select id="plotBlockFilter" class="plot-filter-select" onchange="handlePlotFilterChange()">
-              <option value="">All Sectors &amp; Blocks</option>
-              <option value="Block A">Block A (Main 50ft Boulevard)</option>
-              <option value="Block B">Block B (Park &amp; Green Facing)</option>
-              <option value="Block C">Block C (Residential Sector)</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <button class="btn-refresh-plots" onclick="fetchPlotsLive()" aria-label="Refresh Status">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
-            <span>Live Sync</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Live Summary KPI Bar -->
-      <div class="plot-stats-bar">
-        <div class="plot-stats-left">
-          <div class="plot-stat-pill">
-            <span class="plot-dot dot-vacant"></span>
-            <span>Available: <b id="statVacantCount" style="color:#047857;">0</b></span>
-          </div>
-          <div class="plot-stat-pill">
-            <span class="plot-dot dot-hold"></span>
-            <span>Under Token: <b id="statHoldCount" style="color:#b45309;">0</b></span>
-          </div>
-          <div class="plot-stat-pill">
-            <span class="plot-dot dot-booked"></span>
-            <span>Booked: <b id="statBookedCount" style="color:#b91c1c;">0</b></span>
-          </div>
-          <div class="plot-stat-pill">
-            <span class="plot-dot dot-registered"></span>
-            <span>Registry Done: <b id="statRegCount" style="color:#1d4ed8;">0</b></span>
-          </div>
-        </div>
-        <div class="plot-bank-assurance">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
-          <span>SBI &amp; HDFC Pre-Approved &bull; 100% Mutation Guaranteed</span>
-        </div>
-      </div>
-
-      <!-- Plots Visual Interactive Grid -->
-      <div class="plots-grid" id="plotsGridContainer">
-        <!-- Injected via JavaScript -->
-      </div>
-    </div>
-  </section>
-
   <!-- Mega Townships & Growth Corridors Showcase Section -->
   <section class="section" id="townships" style="padding-top:0;">
     <div class="section-header">
@@ -2638,7 +2551,7 @@
           </div>
           <div style="margin-top:auto; display:flex; justify-content:space-between; align-items:center;">
             <span style="font-size:15px; font-weight:800; color:var(--accent);">₹ 23 L – ₹ 48 L</span>
-            <a href="#plot-availability" class="btn btn-outline btn-sm" onclick="filterTownshipPlots('greenwood')">View Live Plots &rarr;</a>
+            <a href="#schedule-visit" class="btn btn-outline btn-sm" onclick="inquireTownshipPlan('Greenwood Gated Township (Kisan Path)')">Inquire Plots &rarr;</a>
           </div>
         </div>
       </div>
@@ -2661,7 +2574,7 @@
           </div>
           <div style="margin-top:auto; display:flex; justify-content:space-between; align-items:center;">
             <span style="font-size:15px; font-weight:800; color:var(--accent);">₹ 25 L – ₹ 60 L</span>
-            <a href="#plot-availability" class="btn btn-outline btn-sm" onclick="filterTownshipPlots('awadh-greens')">View Live Plots &rarr;</a>
+            <a href="#schedule-visit" class="btn btn-outline btn-sm" onclick="inquireTownshipPlan('Awadh Greens Eco Valley (Faizabad Road)')">Inquire Plots &rarr;</a>
           </div>
         </div>
       </div>
@@ -3590,153 +3503,14 @@
 
     // Initialize
     fetchInventory();
-    fetchPlotsLive();
     recalcEMI();
 
-    // Live Plot Availability Logic
-    let plotsStore = [];
-
-    async function fetchPlotsLive() {
-      const projSelect = document.getElementById('plotProjectFilter');
-      const blkSelect = document.getElementById('plotBlockFilter');
-      const proj = projSelect ? projSelect.value : 'greenwood';
-      const blk = blkSelect ? blkSelect.value : '';
-      let url = '/api/plots?project=' + encodeURIComponent(proj);
-      if (blk) url += '&block=' + encodeURIComponent(blk);
-
-      try {
-        const res = await fetch(url);
-        if (res.ok) {
-          const data = await res.json();
-          plotsStore = data.plots || [];
-          updatePlotStats(data.summary || {});
-          renderPlotsGrid(plotsStore);
-        }
-      } catch (e) {
-        console.error('Failed to fetch plots:', e);
-      }
-    }
-
-    function updatePlotStats(summary) {
-      const v = document.getElementById('statVacantCount');
-      const h = document.getElementById('statHoldCount');
-      const b = document.getElementById('statBookedCount');
-      const r = document.getElementById('statRegCount');
-      if (v) v.textContent = summary.vacant || 0;
-      if (h) h.textContent = summary.hold || 0;
-      if (b) b.textContent = summary.booked || 0;
-      if (r) r.textContent = summary.registered || 0;
-    }
-
-    function renderPlotsGrid(plots) {
-      const container = document.getElementById('plotsGridContainer');
-      if (!container) return;
-      if (!plots || plots.length === 0) {
-        container.innerHTML = `
-          <div style="grid-column:1/-1; text-align:center; padding:30px; background:#fff; border-radius:12px; color:var(--text-muted);">
-            No plots found for this filter combination.
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = plots.map(pt => {
-        const statusClass = 'tag-' + pt.status;
-        const statusLabel = pt.status === 'vacant' ? 'Available' : pt.status === 'hold' ? 'Under Token' : pt.status === 'booked' ? 'Booked' : 'Registered';
-        const isVacant = pt.status === 'vacant';
-        const blockName = pt.block || (pt.plot_no.startsWith('A') ? 'Sector A (Main Blvd)' : pt.plot_no.startsWith('B') ? 'Sector B (Park View)' : 'Sector C');
-
-        return `
-          <div class="plot-card ${isVacant ? 'card-vacant' : ''}">
-            <div class="plot-card-head">
-              <div class="plot-num-wrap">
-                <span class="plot-number">${esc(pt.plot_no)}</span>
-                <span class="plot-block-tag">&bull; ${esc(blockName)}</span>
-              </div>
-              <span class="plot-status-tag ${statusClass}">
-                <span class="plot-dot dot-${pt.status}"></span>
-                ${statusLabel}
-              </span>
-            </div>
-
-            <!-- Micro-Specification Grid -->
-            <div class="plot-specs-box">
-              <div class="plot-spec-item">
-                <span class="plot-spec-label">Area</span>
-                <span class="plot-spec-val">${pt.area_sqft} <small style="font-size:10px; font-weight:600;">sq.ft</small></span>
-              </div>
-              <div class="plot-spec-item">
-                <span class="plot-spec-label">Facing</span>
-                <span class="plot-spec-val">${esc(pt.facing || 'East')}</span>
-              </div>
-              <div class="plot-spec-item">
-                <span class="plot-spec-label">Frontage</span>
-                <span class="plot-spec-val">${esc(pt.dimensions ? pt.dimensions.split('x')[0] + 'ft' : '30ft')}</span>
-              </div>
-            </div>
-
-            <!-- Dimensions and Road Sub-row -->
-            <div style="display:flex; justify-content:space-between; align-items:center; font-size:11.5px; color:var(--text-secondary); margin-bottom:10px; padding:0 2px;">
-              <span>🛣️ <b>${esc(pt.road_width || '40ft Road')}</b></span>
-              <span>📐 ${esc(pt.dimensions || '')}</span>
-            </div>
-
-            <!-- Highlight Tag -->
-            <div class="plot-feature-tag ${pt.badge ? '' : 'tag-verified'}">
-              ${pt.badge ? `
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="#d97706"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                <span>${esc(pt.badge)}</span>
-              ` : `
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="#047857"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                <span>100% Mutation &amp; Clear Title</span>
-              `}
-            </div>
-
-            <!-- Pricing & Reserve CTA -->
-            <div class="plot-pricing">
-              <div class="plot-price-col">
-                <span class="plot-price-lbl">Direct Builder Price</span>
-                <span class="plot-price-val">${esc(pt.price)}</span>
-              </div>
-              ${isVacant ? `
-                <a href="#schedule-visit" class="btn-plot-action btn-plot-reserve" onclick="reservePlotInquiry('${esc(pt.plot_no)}', '${esc(pt.project_name)}', '${esc(pt.price)}')">
-                  <span>Reserve</span>
-                  <span>&rarr;</span>
-                </a>
-              ` : pt.status === 'hold' ? `
-                <button class="btn-plot-action btn-plot-disabled" onclick="reservePlotInquiry('${esc(pt.plot_no)}', '${esc(pt.project_name)}', '${esc(pt.price)}')">
-                  Inquire Waitlist
-                </button>
-              ` : `
-                <button class="btn-plot-action btn-plot-disabled" disabled>
-                  ${statusLabel}
-                </button>
-              `}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function handlePlotFilterChange() {
-      fetchPlotsLive();
-    }
-
-    function filterTownshipPlots(projectId) {
-      const select = document.getElementById('plotProjectFilter');
-      if (select) {
-        select.value = projectId;
-        fetchPlotsLive();
-      }
-    }
-
-    function reservePlotInquiry(plotNo, projectName, price) {
+    function inquireTownshipPlan(townshipName) {
       const propField = document.getElementById('fieldPropertyName');
-      const budgetField = document.getElementById('fieldTargetBudget');
       const noteField = document.getElementById('fieldCustomerNotes');
-
-      if (propField) propField.value = `Plot ${plotNo} – ${projectName} (${price})`;
-      if (noteField) noteField.value = `Interested in reserving Plot ${plotNo}. Please arrange immediate site visit and provide copy of Registry/Khatauni.`;
+      const budgetField = document.getElementById('fieldTargetBudget');
+      if (propField) propField.value = townshipName;
+      if (noteField) noteField.value = `Interested in plotted developments in ${townshipName}. Please provide layout plan, available sizes, and arrange private site inspection with free cab pickup.`;
       if (budgetField) budgetField.value = '25–50 Lakh';
     }
 
