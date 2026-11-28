@@ -1,48 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
   <defs>
-    <linearGradient id="leGold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FBF0D9"/>
-      <stop offset="25%" stop-color="#E2C26E"/>
-      <stop offset="60%" stop-color="#BF9735"/>
-      <stop offset="85%" stop-color="#9C7419"/>
-      <stop offset="100%" stop-color="#E9CB7E"/>
+    <linearGradient id="goldLuxe" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2D4"/>
+      <stop offset="35%" stop-color="#F1C85A"/>
+      <stop offset="70%" stop-color="#C69B2A"/>
+      <stop offset="100%" stop-color="#E5BC48"/>
     </linearGradient>
-    <linearGradient id="leBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0E291F"/>
-      <stop offset="50%" stop-color="#081A13"/>
-      <stop offset="100%" stop-color="#040D09"/>
+    <linearGradient id="bgLuxe" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E2D22"/>
+      <stop offset="50%" stop-color="#081C15"/>
+      <stop offset="100%" stop-color="#040F0A"/>
     </linearGradient>
-    <filter id="leGlow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="2" result="blur"/>
-      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-    </filter>
   </defs>
 
-  <!-- Outer Rounded Shield Container -->
-  <rect x="5" y="5" width="110" height="110" rx="26" fill="url(#leBg)" stroke="url(#leGold)" stroke-width="1.5" stroke-opacity="0.8"/>
-  <rect x="9" y="9" width="102" height="102" rx="22" fill="none" stroke="url(#leGold)" stroke-width="0.7" stroke-opacity="0.35" stroke-dasharray="4 2.5"/>
+  <!-- Solid Badge Container with Rich Gold Trim -->
+  <rect x="4" y="4" width="112" height="112" rx="26" fill="url(#bgLuxe)" stroke="url(#goldLuxe)" stroke-width="3"/>
+  <rect x="8" y="8" width="104" height="104" rx="22" fill="none" stroke="url(#goldLuxe)" stroke-width="1" stroke-opacity="0.4"/>
 
-  <!-- Top Crown / Royal Finial Motif -->
-  <path d="M60 16 L65 24 L55 24 Z" fill="url(#leGold)"/>
-  <circle cx="60" cy="14" r="1.8" fill="url(#leGold)"/>
-  <circle cx="51" cy="18" r="1.2" fill="url(#leGold)" opacity="0.8"/>
-  <circle cx="69" cy="18" r="1.2" fill="url(#leGold)" opacity="0.8"/>
+  <!-- Royal Awadh Crown Apex -->
+  <polygon points="60,15 67,25 53,25" fill="url(#goldLuxe)"/>
+  <circle cx="60" cy="13" r="3.5" fill="url(#goldLuxe)"/>
+  <circle cx="49" cy="18" r="2.2" fill="url(#goldLuxe)"/>
+  <circle cx="71" cy="18" r="2.2" fill="url(#goldLuxe)"/>
 
-  <!-- Architectural Awadh Grand Arch -->
-  <!-- Outer Arch Rib -->
-  <path d="M30 92 V54 C30 36 42 26 60 26 C78 26 90 36 90 54 V92" fill="none" stroke="url(#leGold)" stroke-width="2.2" stroke-linecap="round"/>
-  <!-- Inner Arch Tracery -->
-  <path d="M37 92 V55 C37 41 46 33 60 33 C74 33 83 41 83 55 V92" fill="none" stroke="url(#leGold)" stroke-width="0.9" stroke-opacity="0.5"/>
+  <!-- Awadh Heritage Grand Archway (Thick Bold Silhouette) -->
+  <path d="M25 96 V54 C25 32 40 25 60 25 C80 25 95 32 95 54 V96" 
+        fill="none" stroke="url(#goldLuxe)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M34 96 V55 C34 40 45 34 60 34 C75 34 86 40 86 55 V96" 
+        fill="none" stroke="url(#goldLuxe)" stroke-width="1.8" stroke-opacity="0.6"/>
 
-  <!-- Interlocking Monogram L & E -->
-  <!-- Letter L (Bold Architectural Upright & Base) -->
-  <path d="M44 45 V81 H66" fill="none" stroke="url(#leGold)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bold Solid Typographic Monogram L & E -->
+  <!-- Solid Letter L -->
+  <path d="M42 46 V86 H68 V77 H52 V46 Z" fill="url(#goldLuxe)"/>
 
-  <!-- Letter E (Refined Horizontal Bars and Vertical Stem) -->
-  <path d="M74 53 H56 V63 H70 M56 63 V81 H76" fill="none" stroke="url(#leGold)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Solid Letter E (Interlocking & Bold) -->
+  <path d="M60 46 V86 H80 V77 H70 V69 H78 V60 H70 V55 H80 V46 Z" fill="url(#goldLuxe)"/>
 
-  <!-- Base Foundation Pedestal -->
-  <line x1="24" y1="92" x2="96" y2="92" stroke="url(#leGold)" stroke-width="2" stroke-linecap="round"/>
-  <line x1="32" y1="96" x2="88" y2="96" stroke="url(#leGold)" stroke-width="1" stroke-opacity="0.6"/>
-  <circle cx="60" cy="96" r="1.5" fill="url(#leGold)"/>
+  <!-- Solid Pedestal Base -->
+  <rect x="18" y="96" width="84" height="6" rx="3" fill="url(#goldLuxe)"/>
+  <rect x="30" y="104" width="60" height="3" rx="1.5" fill="url(#goldLuxe)" opacity="0.75"/>
 </svg>
