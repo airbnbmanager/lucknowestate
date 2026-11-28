@@ -746,6 +746,9 @@
         <button class="seg-btn" onclick="switchAdminTab('team', this)">
           <span>👩‍💼</span> Callers
         </button>
+        <button class="seg-btn" onclick="switchAdminTab('plots', this)">
+          <span>🗺️</span> Plots <span class="seg-count" id="badgePlotCount">0</span>
+        </button>
       </div>
     </div>
 
@@ -932,6 +935,42 @@
               </tr>
             </thead>
             <tbody id="callerTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= TAB 5: PLOTS & INVENTORY ================= -->
+      <section id="tabPlots" style="display:none;">
+        <div class="section-bar">
+          <div>
+            <h2>🗺️ Live Plot Availability &amp; Inventory</h2>
+            <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">
+              Manage plot statuses (Vacant, Hold, Booked, Registered) for real-time website visitors.
+            </p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <select id="adminPlotProjFilter" class="table-select" style="width:auto;" onchange="loadAdminPlots()">
+              <option value="greenwood">Greenwood Township (Kisan Path)</option>
+              <option value="awadh-greens">Awadh Greens (Faizabad Rd)</option>
+              <option value="eco-palms">Eco Palms (Raebareli Rd)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Plot No</th>
+                <th>Block</th>
+                <th>Area</th>
+                <th>Dimensions &amp; Facing</th>
+                <th>Road</th>
+                <th>Price</th>
+                <th>Status (Live Website)</th>
+              </tr>
+            </thead>
+            <tbody id="adminPlotTableBody"></tbody>
           </table>
         </div>
       </section>
@@ -1204,8 +1243,77 @@
       document.getElementById('tabProperties').style.display = tabName === 'properties' ? 'block' : 'none';
       document.getElementById('tabLeads').style.display = tabName === 'leads' ? 'block' : 'none';
       document.getElementById('tabTeam').style.display = tabName === 'team' ? 'block' : 'none';
+      document.getElementById('tabPlots').style.display = tabName === 'plots' ? 'block' : 'none';
 
       if (tabName === 'properties') loadProperties();
+      if (tabName === 'plots') loadAdminPlots();
+    }
+
+    let adminPlotsData = [];
+
+    async function loadAdminPlots() {
+      const projSelect = document.getElementById('adminPlotProjFilter');
+      const proj = projSelect ? projSelect.value : 'greenwood';
+      try {
+        const res = await authFetch('/api/plots?project=' + encodeURIComponent(proj));
+        if (checkUnauthorized(res)) return;
+        if (res.ok) {
+          const data = await res.json();
+          adminPlotsData = data.plots || [];
+          const badge = document.getElementById('badgePlotCount');
+          if (badge) badge.textContent = adminPlotsData.length;
+          renderAdminPlotsTable();
+        }
+      } catch (e) {
+        console.error('Failed to load plots:', e);
+      }
+    }
+
+    function renderAdminPlotsTable() {
+      const tbody = document.getElementById('adminPlotTableBody');
+      if (!tbody) return;
+      if (!adminPlotsData || adminPlotsData.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:20px; color:#64748b;">No plots found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = adminPlotsData.map(pt => `
+        <tr>
+          <td><b style="font-family:\'Cinzel\',serif; font-size:15px; color:var(--primary);">${esc(pt.plot_no)}</b></td>
+          <td><span class="badge badge-site-visit">${esc(pt.block)}</span></td>
+          <td><b>${pt.area_sqft} sq.ft</b></td>
+          <td style="font-size:12px;">${esc(pt.dimensions || '')}<br><span style="color:#64748b;">${esc(pt.facing || '')}</span></td>
+          <td style="font-size:12px;">${esc(pt.road_width || '')}</td>
+          <td><b style="color:var(--accent);">${esc(pt.price)}</b></td>
+          <td>
+            <select class="table-select" style="width:130px; font-weight:700;" onchange="updatePlotStatus('${pt.id}', this.value)">
+              <option value="vacant" ${pt.status === 'vacant' ? 'selected' : ''}>🟢 Vacant</option>
+              <option value="hold" ${pt.status === 'hold' ? 'selected' : ''}>🟡 On Hold</option>
+              <option value="booked" ${pt.status === 'booked' ? 'selected' : ''}>🔴 Booked</option>
+              <option value="registered" ${pt.status === 'registered' ? 'selected' : ''}>🔵 Registered</option>
+            </select>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function updatePlotStatus(id, newStatus) {
+      try {
+        const res = await authFetch('/api/admin/plots/status', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id, status: newStatus })
+        });
+        if (checkUnauthorized(res)) return;
+        if (res.ok) {
+          showToast('✅ Plot status updated to ' + newStatus.toUpperCase());
+          loadAdminPlots();
+        } else {
+          alert('Status update failed');
+        }
+      } catch (e) {
+        alert('Server communication error');
+      }
     }
 
     async function loadData() {

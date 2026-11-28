@@ -100,9 +100,25 @@ CREATE TABLE IF NOT EXISTS properties(
   highlights TEXT,
   created_at TEXT
 );
+CREATE TABLE IF NOT EXISTS plots(
+  id TEXT PRIMARY KEY,
+  project_id TEXT,
+  project_name TEXT,
+  block TEXT,
+  plot_no TEXT,
+  area_sqft INTEGER,
+  dimensions TEXT,
+  facing TEXT,
+  road_width TEXT,
+  price TEXT,
+  price_num INTEGER,
+  status TEXT DEFAULT 'vacant',
+  badge TEXT
+);
 CREATE INDEX IF NOT EXISTS i1 ON leads(assigned_to);
 CREATE INDEX IF NOT EXISTS i2 ON calls(lead_id);
 CREATE INDEX IF NOT EXISTS i3 ON properties(category);
+CREATE INDEX IF NOT EXISTS i4 ON plots(project_id, block);
 `);
 
 const q = (s, ...a) => db.prepare(s).all(...a);
@@ -422,6 +438,54 @@ try {
   console.error('Properties init check:', e);
 }
 
+const DEFAULT_PLOTS = [
+  // Project 1: Greenwood Gated Township (Kisan Path & Sultanpur Road)
+  { id: 'gw-a01', project_id: 'greenwood', project_name: 'Greenwood Gated Township (Kisan Path)', block: 'Block A', plot_no: 'A-01', area_sqft: 1800, dimensions: '30 x 60 ft', facing: 'East Facing', road_width: '50 ft Main Blvd', price: '₹ 41.4 Lakh', price_num: 4140000, status: 'vacant', badge: 'Corner Plot' },
+  { id: 'gw-a02', project_id: 'greenwood', project_name: 'Greenwood Gated Township (Kisan Path)', block: 'Block A', plot_no: 'A-02', area_sqft: 1500, dimensions: '30 x 50 ft', facing: 'North Facing', road_width: '40 ft Road', price: '₹ 34.5 Lakh', price_num: 3450000, status: 'hold', badge: 'Token Received' },
+  { id: 'gw-a03', project_id: 'greenwood', project_name: 'Greenwood Gated Township (Kisan Path)', block: 'Block A', plot_no: 'A-03', area_sqft: 1500, dimensions: '30 x 50 ft', facing: 'North Facing', road_width: '40 ft Road', price: '₹ 34.5 Lakh', price_num: 3450000, status: 'booked', badge: 'Allotted' },
+  { id: 'gw-a04', project_id: 'greenwood', project_name: 'Greenwood Gated Township (Kisan Path)', block: 'Block A', plot_no: 'A-04', area_sqft: 1200, dimensions: '25 x 48 ft', facing: 'East Facing', road_width: '40 ft Road', price: '₹ 27.6 Lakh', price_num: 2760000, status: 'vacant', badge: 'Ready for Registry' },
+  { id: 'gw-b01', project_id: 'greenwood', project_name: 'Greenwood Gated Township (Kisan Path)', block: 'Block B', plot_no: 'B-01', area_sqft: 2000, dimensions: '40 x 50 ft', facing: 'Park Facing', road_width: '40 ft Road', price: '₹ 46.0 Lakh', price_num: 4600000, status: 'vacant', badge: 'Central Park Facing' },
+  { id: 'gw-b02', project_id: 'greenwood', project_name: 'Greenwood Gated Township (Kisan Path)', block: 'Block B', plot_no: 'B-02', area_sqft: 1500, dimensions: '30 x 50 ft', facing: 'Park Facing', road_width: '30 ft Road', price: '₹ 34.5 Lakh', price_num: 3450000, status: 'registered', badge: 'Dakhil Kharij Done' },
+  { id: 'gw-b03', project_id: 'greenwood', project_name: 'Greenwood Gated Township (Kisan Path)', block: 'Block B', plot_no: 'B-03', area_sqft: 1200, dimensions: '25 x 48 ft', facing: 'West Facing', road_width: '30 ft Road', price: '₹ 27.6 Lakh', price_num: 2760000, status: 'vacant', badge: 'SBI Loan Approved' },
+  { id: 'gw-b04', project_id: 'greenwood', project_name: 'Greenwood Gated Township (Kisan Path)', block: 'Block B', plot_no: 'B-04', area_sqft: 1000, dimensions: '25 x 40 ft', facing: 'East Facing', road_width: '30 ft Road', price: '₹ 23.0 Lakh', price_num: 2300000, status: 'vacant', badge: 'Budget Plot' },
+  { id: 'gw-c01', project_id: 'greenwood', project_name: 'Greenwood Gated Township (Kisan Path)', block: 'Block C', plot_no: 'C-01', area_sqft: 1200, dimensions: '25 x 48 ft', facing: 'North Facing', road_width: '30 ft Road', price: '₹ 27.6 Lakh', price_num: 2760000, status: 'hold', badge: 'Under Verification' },
+  { id: 'gw-c02', project_id: 'greenwood', project_name: 'Greenwood Gated Township (Kisan Path)', block: 'Block C', plot_no: 'C-02', area_sqft: 1000, dimensions: '25 x 40 ft', facing: 'East Facing', road_width: '30 ft Road', price: '₹ 23.0 Lakh', price_num: 2300000, status: 'booked', badge: 'Sold Out' },
+  { id: 'gw-c03', project_id: 'greenwood', project_name: 'Greenwood Gated Township (Kisan Path)', block: 'Block C', plot_no: 'C-03', area_sqft: 1000, dimensions: '25 x 40 ft', facing: 'West Facing', road_width: '30 ft Road', price: '₹ 23.0 Lakh', price_num: 2300000, status: 'vacant', badge: 'Immediate Registry' },
+  { id: 'gw-c04', project_id: 'greenwood', project_name: 'Greenwood Gated Township (Kisan Path)', block: 'Block C', plot_no: 'C-04', area_sqft: 800, dimensions: '20 x 40 ft', facing: 'East Facing', road_width: '30 ft Road', price: '₹ 18.4 Lakh', price_num: 1840000, status: 'vacant', badge: 'Compact Plot' },
+
+  // Project 2: Awadh Greens Eco Valley (Faizabad Road Ayodhya Highway)
+  { id: 'aw-a01', project_id: 'awadh-greens', project_name: 'Awadh Greens Eco Valley (Faizabad Road)', block: 'Block A', plot_no: 'A-101', area_sqft: 2400, dimensions: '40 x 60 ft', facing: 'Commercial Facing', road_width: '60 ft Expressway Road', price: '₹ 60.0 Lakh', price_num: 6000000, status: 'vacant', badge: 'Commercial Front' },
+  { id: 'aw-a02', project_id: 'awadh-greens', project_name: 'Awadh Greens Eco Valley (Faizabad Road)', block: 'Block A', plot_no: 'A-102', area_sqft: 1800, dimensions: '30 x 60 ft', facing: 'East Facing', road_width: '40 ft Road', price: '₹ 45.0 Lakh', price_num: 4500000, status: 'booked', badge: 'Allotted' },
+  { id: 'aw-a03', project_id: 'awadh-greens', project_name: 'Awadh Greens Eco Valley (Faizabad Road)', block: 'Block A', plot_no: 'A-103', area_sqft: 1500, dimensions: '30 x 50 ft', facing: 'North Facing', road_width: '40 ft Road', price: '₹ 37.5 Lakh', price_num: 3750000, status: 'vacant', badge: 'Corner Plot' },
+  { id: 'aw-b01', project_id: 'awadh-greens', project_name: 'Awadh Greens Eco Valley (Faizabad Road)', block: 'Block B', plot_no: 'B-201', area_sqft: 1500, dimensions: '30 x 50 ft', facing: 'Park Facing', road_width: '30 ft Road', price: '₹ 37.5 Lakh', price_num: 3750000, status: 'hold', badge: 'Reserved' },
+  { id: 'aw-b02', project_id: 'awadh-greens', project_name: 'Awadh Greens Eco Valley (Faizabad Road)', block: 'Block B', plot_no: 'B-202', area_sqft: 1200, dimensions: '25 x 48 ft', facing: 'East Facing', road_width: '30 ft Road', price: '₹ 30.0 Lakh', price_num: 3000000, status: 'vacant', badge: 'Ready to Build' },
+  { id: 'aw-b03', project_id: 'awadh-greens', project_name: 'Awadh Greens Eco Valley (Faizabad Road)', block: 'Block B', plot_no: 'B-203', area_sqft: 1200, dimensions: '25 x 48 ft', facing: 'West Facing', road_width: '30 ft Road', price: '₹ 30.0 Lakh', price_num: 3000000, status: 'registered', badge: 'Registered' },
+  { id: 'aw-c01', project_id: 'awadh-greens', project_name: 'Awadh Greens Eco Valley (Faizabad Road)', block: 'Block C', plot_no: 'C-301', area_sqft: 1000, dimensions: '25 x 40 ft', facing: 'North Facing', road_width: '30 ft Road', price: '₹ 25.0 Lakh', price_num: 2500000, status: 'vacant', badge: 'HDFC Approved' },
+  { id: 'aw-c02', project_id: 'awadh-greens', project_name: 'Awadh Greens Eco Valley (Faizabad Road)', block: 'Block C', plot_no: 'C-302', area_sqft: 1000, dimensions: '25 x 40 ft', facing: 'East Facing', road_width: '30 ft Road', price: '₹ 25.0 Lakh', price_num: 2500000, status: 'vacant', badge: 'Direct Registry' },
+
+  // Project 3: Eco Palms Residency (Raebareli Road & SGPGI)
+  { id: 'ep-a01', project_id: 'eco-palms', project_name: 'Eco Palms Residency (Raebareli Road)', block: 'Block A', plot_no: 'P-01', area_sqft: 2000, dimensions: '40 x 50 ft', facing: 'North Facing', road_width: '40 ft Road', price: '₹ 44.0 Lakh', price_num: 4400000, status: 'vacant', badge: 'Gated Township' },
+  { id: 'ep-a02', project_id: 'eco-palms', project_name: 'Eco Palms Residency (Raebareli Road)', block: 'Block A', plot_no: 'P-02', area_sqft: 1500, dimensions: '30 x 50 ft', facing: 'East Facing', road_width: '40 ft Road', price: '₹ 33.0 Lakh', price_num: 3300000, status: 'booked', badge: 'Sold Out' },
+  { id: 'ep-b01', project_id: 'eco-palms', project_name: 'Eco Palms Residency (Raebareli Road)', block: 'Block B', plot_no: 'P-09', area_sqft: 1200, dimensions: '25 x 48 ft', facing: 'Park Facing', road_width: '30 ft Road', price: '₹ 26.4 Lakh', price_num: 2640000, status: 'vacant', badge: 'Near SGPGI' },
+  { id: 'ep-b02', project_id: 'eco-palms', project_name: 'Eco Palms Residency (Raebareli Road)', block: 'Block B', plot_no: 'P-10', area_sqft: 1000, dimensions: '25 x 40 ft', facing: 'North Facing', road_width: '30 ft Road', price: '₹ 22.0 Lakh', price_num: 2200000, status: 'hold', badge: 'Under Token' }
+];
+
+// Ensure initial plots exist in database
+try {
+  const plotCheck = one('SELECT COUNT(*) as c FROM plots');
+  if (!plotCheck || plotCheck.c === 0) {
+    for (const pt of DEFAULT_PLOTS) {
+      run(
+        `INSERT OR IGNORE INTO plots(id, project_id, project_name, block, plot_no, area_sqft, dimensions, facing, road_width, price, price_num, status, badge)
+         VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+        pt.id, pt.project_id, pt.project_name, pt.block, pt.plot_no, pt.area_sqft, pt.dimensions, pt.facing, pt.road_width, pt.price, pt.price_num, pt.status, pt.badge
+      );
+    }
+  }
+} catch (e) {
+  console.error('Plots init check:', e);
+}
+
 const OUT = {
   'Phone nahi uthaya': 'contacted',
   'Baad mein call karein': 'contacted',
@@ -651,6 +715,36 @@ async function handle(req, res) {
     return send(res, 200, PROPERTIES);
   }
 
+  // Public Plots Availability Catalog (Real-time Inventory Grid)
+  if (p === '/api/plots') {
+    const proj = U.searchParams.get('project');
+    const blk = U.searchParams.get('block');
+    let list = [];
+    try {
+      if (proj && blk) {
+        list = q('SELECT * FROM plots WHERE project_id=? AND block=? ORDER BY plot_no ASC', proj, blk);
+      } else if (proj) {
+        list = q('SELECT * FROM plots WHERE project_id=? ORDER BY block ASC, plot_no ASC', proj);
+      } else {
+        list = q('SELECT * FROM plots ORDER BY project_id ASC, block ASC, plot_no ASC');
+      }
+    } catch (e) {
+      console.error('Fetch plots db error:', e);
+    }
+    if (!list || list.length === 0) list = DEFAULT_PLOTS;
+    if (proj) list = list.filter(pt => pt.project_id === proj || pt.projectId === proj);
+    if (blk) list = list.filter(pt => pt.block === blk);
+
+    const summary = {
+      total: list.length,
+      vacant: list.filter(pt => pt.status === 'vacant').length,
+      hold: list.filter(pt => pt.status === 'hold').length,
+      booked: list.filter(pt => pt.status === 'booked').length,
+      registered: list.filter(pt => pt.status === 'registered').length
+    };
+    return send(res, 200, { plots: list, summary });
+  }
+
   // Create Lead
   if (M === 'POST' && p === '/api/leads') {
     if (!rl('lead' + I, 60, 36e5)) return send(res, 429, { error: 'Bahut zyada requests, thodi der baad try karein' });
@@ -665,16 +759,19 @@ async function handle(req, res) {
       `SELECT c.id FROM callers c ORDER BY (SELECT COUNT(*) FROM leads l WHERE l.assigned_to=c.id AND l.status NOT IN('won','lost')) ASC LIMIT 1`
     );
 
+    const isAssociate = Boolean(b.isAssociate);
     const l = {
       id: uid(),
       name: clean(b.name),
       phone,
       email: clean(b.email),
-      interest: clean(b.interest) || 'Plot',
-      budget: clean(b.budget) || 'Budget',
-      message: clean(b.message),
-      property: clean(b.property),
-      utm_source: clean(b.utm_source) || 'direct',
+      interest: isAssociate ? 'Channel Partner / Associate' : (clean(b.interest) || 'Plot'),
+      budget: isAssociate ? 'Partner Network' : (clean(b.budget) || 'Budget'),
+      message: isAssociate
+        ? `Channel Partner Application | Locality: ${clean(b.locality || 'Lucknow')} | Exp: ${clean(b.experience || 'New')} | RERA: ${clean(b.rera || 'N/A')}`
+        : clean(b.message),
+      property: clean(b.property || (isAssociate ? 'Channel Partner Network' : 'General Inquiry')),
+      utm_source: clean(b.utm_source) || (isAssociate ? 'Channel Partner Form' : 'direct'),
       utm_medium: clean(b.utm_medium) || '',
       utm_campaign: clean(b.utm_campaign) || '',
       referrer: clean(b.referrer) || '',
@@ -925,6 +1022,17 @@ async function handle(req, res) {
       run('DELETE FROM sessions WHERE caller_id=?', id);
       run('DELETE FROM callers WHERE id=?', id);
       return send(res, 200, { ok: true });
+    }
+
+    // Plot Inventory Management Endpoint
+    if (p === '/api/admin/plots/status') {
+      const validStatuses = ['vacant', 'hold', 'booked', 'registered'];
+      const newStatus = clean(b.status).toLowerCase();
+      if (!validStatuses.includes(newStatus)) {
+        return send(res, 400, { error: 'Invalid plot status. Must be vacant, hold, booked, or registered.' });
+      }
+      run('UPDATE plots SET status=? WHERE id=?', newStatus, clean(b.id));
+      return send(res, 200, { ok: true, id: b.id, status: newStatus });
     }
 
     // Property Catalog Management Endpoints
