@@ -289,15 +289,20 @@
     }
     .brand-name {
       font-family: 'Cinzel', serif;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
       line-height: 1.1;
       color: var(--primary);
     }
     .brand-sub {
-      font-size: 10px;
+      font-size: 9.5px;
       text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #926f15;
+      font-weight: 700;
+      margin-top: 1px;
+    }
       letter-spacing: 0.16em;
       color: var(--accent);
       font-weight: 700;
@@ -1813,134 +1818,312 @@
       }
     }
 
-    /* Plot Tracker System */
+    /* Luxury Real Estate Plot Tracker System */
     .plot-tracker-panel {
       background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 32px;
-      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(15, 61, 46, 0.1);
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: 0 10px 40px -10px rgba(15, 61, 46, 0.07), 0 1px 3px rgba(0, 0, 0, 0.04);
       margin-bottom: 30px;
+      position: relative;
     }
     .plot-filter-dock {
       display: flex;
       flex-wrap: wrap;
       gap: 16px;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
-      margin-bottom: 20px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 22px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(15, 61, 46, 0.08);
     }
     .plot-select-wrap {
       display: flex;
-      gap: 12px;
+      gap: 16px;
       align-items: center;
       flex-wrap: wrap;
     }
+    .plot-filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .plot-filter-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
     .plot-filter-select {
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
+      height: 44px;
+      padding: 0 36px 0 14px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(15, 61, 46, 0.15);
       font-family: inherit;
       font-size: 13.5px;
       font-weight: 600;
-      background: #ffffff;
-      color: var(--text);
+      background: #ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230f3d2e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat calc(100% - 14px) center;
+      appearance: none;
+      -webkit-appearance: none;
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+      transition: all 0.2s ease;
+      cursor: pointer;
     }
+    .plot-filter-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 61, 46, 0.12);
+    }
+    .btn-refresh-plots {
+      height: 44px;
+      padding: 0 18px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(15, 61, 46, 0.15);
+      background: #ffffff;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-refresh-plots:hover {
+      background: #f8faf9;
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* Live Status KPI Strip */
     .plot-stats-bar {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 28px;
+      padding: 12px 18px;
+      background: #f8faf9;
+      border: 1px solid rgba(15, 61, 46, 0.08);
+      border-radius: 12px;
+    }
+    .plot-stats-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
     }
     .plot-stat-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
+      background: #ffffff;
+      border: 1px solid rgba(15, 61, 46, 0.1);
       padding: 6px 14px;
-      border-radius: 30px;
-      font-size: 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
       font-weight: 600;
+      color: var(--text-secondary);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
     }
     .plot-dot {
-      width: 10px;
-      height: 10px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
     }
-    .dot-vacant { background: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,0.2); }
-    .dot-hold { background: #d97706; box-shadow: 0 0 0 3px rgba(217,119,6,0.2); }
-    .dot-booked { background: #dc2626; box-shadow: 0 0 0 3px rgba(220,38,38,0.2); }
-    .dot-registered { background: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.2); }
+    .dot-vacant { background: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,0.25); }
+    .dot-hold { background: #d97706; box-shadow: 0 0 0 3px rgba(217,119,6,0.25); }
+    .dot-booked { background: #dc2626; box-shadow: 0 0 0 3px rgba(220,38,38,0.25); }
+    .dot-registered { background: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.25); }
+    .plot-bank-assurance {
+      font-size: 12px;
+      font-weight: 700;
+      color: #15803d;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
 
+    /* Modern Luxury Plot Cards Grid */
     .plots-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 18px;
     }
     .plot-card {
-      background: #fafbfa;
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px 18px;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      background: #ffffff;
+      border: 1.5px solid rgba(15, 61, 46, 0.1);
+      border-radius: 16px;
+      padding: 18px 20px;
+      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
       position: relative;
       display: flex;
       flex-direction: column;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
     }
     .plot-card:hover {
-      border-color: var(--primary);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-      background: #ffffff;
+      border-color: rgba(212, 175, 55, 0.6);
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px -6px rgba(15, 61, 46, 0.12), 0 2px 6px rgba(0, 0, 0, 0.04);
     }
     .plot-card-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(15, 61, 46, 0.06);
+    }
+    .plot-num-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
     }
     .plot-number {
-      font-size: 17px;
+      font-size: 19px;
       font-weight: 800;
       color: var(--primary);
       font-family: 'Cinzel', serif;
+      letter-spacing: 0.5px;
+    }
+    .plot-block-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
     }
     .plot-status-tag {
       font-size: 10.5px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      text-transform: uppercase;
+      font-weight: 750;
+      padding: 4px 10px;
+      border-radius: 999px;
       letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
-    .tag-vacant { background: #dcfce7; color: #15803d; }
-    .tag-hold { background: #fef3c7; color: #b45309; }
-    .tag-booked { background: #fee2e2; color: #b91c1c; }
-    .tag-registered { background: #dbeafe; color: #1d4ed8; }
+    .tag-vacant { background: #ecfdf5; color: #047857; border: 1px solid rgba(5,150,105,0.25); }
+    .tag-hold { background: #fffbeb; color: #b45309; border: 1px solid rgba(217,119,6,0.25); }
+    .tag-booked { background: #fef2f2; color: #b91c1c; border: 1px solid rgba(220,38,38,0.25); }
+    .tag-registered { background: #eff6ff; color: #1d4ed8; border: 1px solid rgba(37,99,235,0.25); }
 
-    .plot-meta-row {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      margin-bottom: 4px;
+    /* Specification 3-Column Box */
+    .plot-specs-box {
+      background: #f8faf9;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+      border: 1px solid rgba(15, 61, 46, 0.06);
+    }
+    .plot-spec-item {
       display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .plot-spec-item:not(:last-child) {
+      border-right: 1px solid rgba(15, 61, 46, 0.08);
+    }
+    .plot-spec-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .plot-spec-val {
+      font-size: 12px;
+      font-weight: 750;
+      color: var(--primary);
+    }
+
+    /* Highlight Feature Tag */
+    .plot-feature-tag {
+      font-size: 11.5px;
+      font-weight: 650;
+      color: #92400e;
+      background: #fef3c7;
+      padding: 5px 10px;
+      border-radius: 8px;
+      display: inline-flex;
       align-items: center;
       gap: 6px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(217, 119, 6, 0.2);
     }
+    .plot-feature-tag.tag-verified {
+      color: #065f46;
+      background: #ecfdf5;
+      border-color: rgba(5, 150, 105, 0.2);
+    }
+
+    /* Card Footer & Pricing */
     .plot-pricing {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(15, 61, 46, 0.12);
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
+    .plot-price-col {
+      display: flex;
+      flex-direction: column;
+    }
+    .plot-price-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
     .plot-price-val {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--accent);
+      font-size: 18px;
+      font-weight: 850;
+      color: var(--primary);
+      letter-spacing: -0.01em;
+    }
+    .btn-plot-action {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 750;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      text-decoration: none;
+      border: none;
+    }
+    .btn-plot-reserve {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 61, 46, 0.2);
+    }
+    .btn-plot-reserve:hover {
+      background: #154d3b;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(15, 61, 46, 0.3);
+    }
+    .btn-plot-disabled {
+      background: #f1f5f9;
+      color: #94a3b8;
+      cursor: not-allowed;
+      border: 1px solid #e2e8f0;
+      font-weight: 600;
     }
 
     /* Township Corridors */
@@ -2354,8 +2537,11 @@
       <!-- Filter Controls Dock -->
       <div class="plot-filter-dock">
         <div class="plot-select-wrap">
-          <div>
-            <label style="display:block; font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:4px;">Select Project</label>
+          <div class="plot-filter-group">
+            <label class="plot-filter-label">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Select Township
+            </label>
             <select id="plotProjectFilter" class="plot-filter-select" onchange="handlePlotFilterChange()">
               <option value="greenwood">Greenwood Gated Township (Kisan Path &amp; Sultanpur Rd)</option>
               <option value="awadh-greens">Awadh Greens Eco Valley (Faizabad Road Highway)</option>
@@ -2363,11 +2549,14 @@
             </select>
           </div>
 
-          <div>
-            <label style="display:block; font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:4px;">Select Sector / Block</label>
+          <div class="plot-filter-group">
+            <label class="plot-filter-label">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              Sector / Block
+            </label>
             <select id="plotBlockFilter" class="plot-filter-select" onchange="handlePlotFilterChange()">
-              <option value="">All Blocks</option>
-              <option value="Block A">Block A (Main Wide Boulevard)</option>
+              <option value="">All Sectors &amp; Blocks</option>
+              <option value="Block A">Block A (Main 50ft Boulevard)</option>
               <option value="Block B">Block B (Park &amp; Green Facing)</option>
               <option value="Block C">Block C (Residential Sector)</option>
             </select>
@@ -2375,32 +2564,36 @@
         </div>
 
         <div>
-          <button class="btn btn-outline btn-sm" onclick="fetchPlotsLive()" style="padding:8px 14px; font-size:12.5px;">
-            🔄 Refresh Status
+          <button class="btn-refresh-plots" onclick="fetchPlotsLive()" aria-label="Refresh Status">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+            <span>Live Sync</span>
           </button>
         </div>
       </div>
 
       <!-- Live Summary KPI Bar -->
       <div class="plot-stats-bar">
-        <div class="plot-stat-pill">
-          <span class="plot-dot dot-vacant"></span>
-          <span>Vacant: <b id="statVacantCount" style="color:#15803d;">0</b></span>
+        <div class="plot-stats-left">
+          <div class="plot-stat-pill">
+            <span class="plot-dot dot-vacant"></span>
+            <span>Available: <b id="statVacantCount" style="color:#047857;">0</b></span>
+          </div>
+          <div class="plot-stat-pill">
+            <span class="plot-dot dot-hold"></span>
+            <span>Under Token: <b id="statHoldCount" style="color:#b45309;">0</b></span>
+          </div>
+          <div class="plot-stat-pill">
+            <span class="plot-dot dot-booked"></span>
+            <span>Booked: <b id="statBookedCount" style="color:#b91c1c;">0</b></span>
+          </div>
+          <div class="plot-stat-pill">
+            <span class="plot-dot dot-registered"></span>
+            <span>Registry Done: <b id="statRegCount" style="color:#1d4ed8;">0</b></span>
+          </div>
         </div>
-        <div class="plot-stat-pill">
-          <span class="plot-dot dot-hold"></span>
-          <span>Under Token / Hold: <b id="statHoldCount" style="color:#b45309;">0</b></span>
-        </div>
-        <div class="plot-stat-pill">
-          <span class="plot-dot dot-booked"></span>
-          <span>Booked: <b id="statBookedCount" style="color:#b91c1c;">0</b></span>
-        </div>
-        <div class="plot-stat-pill">
-          <span class="plot-dot dot-registered"></span>
-          <span>Registered: <b id="statRegCount" style="color:#1d4ed8;">0</b></span>
-        </div>
-        <div class="plot-stat-pill" style="margin-left:auto; background:none; border:none; color:var(--text-muted); font-size:12px;">
-          *SBI &amp; HDFC 80% Loan Approved
+        <div class="plot-bank-assurance">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+          <span>SBI &amp; HDFC Pre-Approved &bull; 100% Mutation Guaranteed</span>
         </div>
       </div>
 
@@ -3446,37 +3639,71 @@
         const statusClass = 'tag-' + pt.status;
         const statusLabel = pt.status === 'vacant' ? 'Available' : pt.status === 'hold' ? 'Under Token' : pt.status === 'booked' ? 'Booked' : 'Registered';
         const isVacant = pt.status === 'vacant';
+        const blockName = pt.block || (pt.plot_no.startsWith('A') ? 'Sector A (Main Blvd)' : pt.plot_no.startsWith('B') ? 'Sector B (Park View)' : 'Sector C');
 
         return `
-          <div class="plot-card">
+          <div class="plot-card ${isVacant ? 'card-vacant' : ''}">
             <div class="plot-card-head">
-              <span class="plot-number">${esc(pt.plot_no)}</span>
+              <div class="plot-num-wrap">
+                <span class="plot-number">${esc(pt.plot_no)}</span>
+                <span class="plot-block-tag">&bull; ${esc(blockName)}</span>
+              </div>
               <span class="plot-status-tag ${statusClass}">
-                <span class="plot-dot dot-${pt.status}" style="width:6px; height:6px; display:inline-block; margin-right:4px;"></span>
+                <span class="plot-dot dot-${pt.status}"></span>
                 ${statusLabel}
               </span>
             </div>
-            <div class="plot-meta-row">
-              <span>📐 <b>${pt.area_sqft} sq.ft</b></span>
-              <span>&bull;</span>
-              <span>${esc(pt.dimensions || '')}</span>
+
+            <!-- Micro-Specification Grid -->
+            <div class="plot-specs-box">
+              <div class="plot-spec-item">
+                <span class="plot-spec-label">Area</span>
+                <span class="plot-spec-val">${pt.area_sqft} <small style="font-size:10px; font-weight:600;">sq.ft</small></span>
+              </div>
+              <div class="plot-spec-item">
+                <span class="plot-spec-label">Facing</span>
+                <span class="plot-spec-val">${esc(pt.facing || 'East')}</span>
+              </div>
+              <div class="plot-spec-item">
+                <span class="plot-spec-label">Frontage</span>
+                <span class="plot-spec-val">${esc(pt.dimensions ? pt.dimensions.split('x')[0] + 'ft' : '30ft')}</span>
+              </div>
             </div>
-            <div class="plot-meta-row">
-              <span>🧭 ${esc(pt.facing || 'East Facing')}</span>
-              <span>&bull;</span>
-              <span>🛣️ ${esc(pt.road_width || '30ft Road')}</span>
+
+            <!-- Dimensions and Road Sub-row -->
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:11.5px; color:var(--text-secondary); margin-bottom:10px; padding:0 2px;">
+              <span>🛣️ <b>${esc(pt.road_width || '40ft Road')}</b></span>
+              <span>📐 ${esc(pt.dimensions || '')}</span>
             </div>
-            <div style="font-size:11px; color:#16a34a; font-weight:600; margin-top:4px;">
-              ${pt.badge ? '⭐ ' + esc(pt.badge) : 'Direct Registry & Dakhil-Kharij'}
-            </div>
-            <div class="plot-pricing">
-              <span class="plot-price-val">${esc(pt.price)}</span>
-              ${isVacant ? `
-                <a href="#schedule-visit" class="btn btn-sm btn-primary" onclick="reservePlotInquiry('${esc(pt.plot_no)}', '${esc(pt.project_name)}', '${esc(pt.price)}')" style="padding:6px 12px; font-size:12px;">
-                  Book Plot &rarr;
-                </a>
+
+            <!-- Highlight Tag -->
+            <div class="plot-feature-tag ${pt.badge ? '' : 'tag-verified'}">
+              ${pt.badge ? `
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="#d97706"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <span>${esc(pt.badge)}</span>
               ` : `
-                <button class="btn btn-sm btn-outline" disabled style="padding:6px 10px; font-size:11.5px; opacity:0.65; cursor:not-allowed;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="#047857"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                <span>100% Mutation &amp; Clear Title</span>
+              `}
+            </div>
+
+            <!-- Pricing & Reserve CTA -->
+            <div class="plot-pricing">
+              <div class="plot-price-col">
+                <span class="plot-price-lbl">Direct Builder Price</span>
+                <span class="plot-price-val">${esc(pt.price)}</span>
+              </div>
+              ${isVacant ? `
+                <a href="#schedule-visit" class="btn-plot-action btn-plot-reserve" onclick="reservePlotInquiry('${esc(pt.plot_no)}', '${esc(pt.project_name)}', '${esc(pt.price)}')">
+                  <span>Reserve</span>
+                  <span>&rarr;</span>
+                </a>
+              ` : pt.status === 'hold' ? `
+                <button class="btn-plot-action btn-plot-disabled" onclick="reservePlotInquiry('${esc(pt.plot_no)}', '${esc(pt.project_name)}', '${esc(pt.price)}')">
+                  Inquire Waitlist
+                </button>
+              ` : `
+                <button class="btn-plot-action btn-plot-disabled" disabled>
                   ${statusLabel}
                 </button>
               `}

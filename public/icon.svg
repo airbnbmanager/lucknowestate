@@ -1,48 +1,47 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
   <defs>
-    <linearGradient id="leGold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FBF0D9"/>
-      <stop offset="25%" stop-color="#E2C26E"/>
-      <stop offset="60%" stop-color="#BF9735"/>
-      <stop offset="85%" stop-color="#9C7419"/>
-      <stop offset="100%" stop-color="#E9CB7E"/>
+    <linearGradient id="goldLuxury" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF8E7"/>
+      <stop offset="25%" stop-color="#F3CF6D"/>
+      <stop offset="50%" stop-color="#D4A738"/>
+      <stop offset="75%" stop-color="#A67B18"/>
+      <stop offset="100%" stop-color="#ECD07B"/>
     </linearGradient>
-    <linearGradient id="leBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0E291F"/>
-      <stop offset="50%" stop-color="#081A13"/>
-      <stop offset="100%" stop-color="#040D09"/>
+    <linearGradient id="bgShield" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F3325"/>
+      <stop offset="50%" stop-color="#092017"/>
+      <stop offset="100%" stop-color="#040E0A"/>
     </linearGradient>
-    <filter id="leGlow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="2" result="blur"/>
-      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.35"/>
     </filter>
   </defs>
 
-  <!-- Outer Rounded Shield Container -->
-  <rect x="5" y="5" width="110" height="110" rx="26" fill="url(#leBg)" stroke="url(#leGold)" stroke-width="1.5" stroke-opacity="0.8"/>
-  <rect x="9" y="9" width="102" height="102" rx="22" fill="none" stroke="url(#leGold)" stroke-width="0.7" stroke-opacity="0.35" stroke-dasharray="4 2.5"/>
+  <!-- Luxurious Shield Container -->
+  <rect x="5" y="5" width="110" height="110" rx="26" fill="url(#bgShield)" stroke="url(#goldLuxury)" stroke-width="2.5" filter="url(#softGlow)"/>
+  <rect x="9" y="9" width="102" height="102" rx="22" fill="none" stroke="url(#goldLuxury)" stroke-width="0.8" stroke-opacity="0.45" stroke-dasharray="4 2"/>
 
-  <!-- Top Crown / Royal Finial Motif -->
-  <path d="M60 16 L65 24 L55 24 Z" fill="url(#leGold)"/>
-  <circle cx="60" cy="14" r="1.8" fill="url(#leGold)"/>
-  <circle cx="51" cy="18" r="1.2" fill="url(#leGold)" opacity="0.8"/>
-  <circle cx="69" cy="18" r="1.2" fill="url(#leGold)" opacity="0.8"/>
+  <!-- Royal Awadh Crown Motif -->
+  <path d="M60 14 L68 24 H52 Z" fill="url(#goldLuxury)"/>
+  <circle cx="60" cy="12" r="3.2" fill="url(#goldLuxury)"/>
+  <circle cx="48" cy="17" r="2" fill="url(#goldLuxury)"/>
+  <circle cx="72" cy="17" r="2" fill="url(#goldLuxury)"/>
 
-  <!-- Architectural Awadh Grand Arch -->
-  <!-- Outer Arch Rib -->
-  <path d="M30 92 V54 C30 36 42 26 60 26 C78 26 90 36 90 54 V92" fill="none" stroke="url(#leGold)" stroke-width="2.2" stroke-linecap="round"/>
-  <!-- Inner Arch Tracery -->
-  <path d="M37 92 V55 C37 41 46 33 60 33 C74 33 83 41 83 55 V92" fill="none" stroke="url(#leGold)" stroke-width="0.9" stroke-opacity="0.5"/>
+  <!-- Grand Awadh Gateway Arch (Refined Double Contour) -->
+  <path d="M26 94 V53 C26 31 41 24 60 24 C79 24 94 31 94 53 V94" 
+        fill="none" stroke="url(#goldLuxury)" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M33 94 V54 C33 38 44 32 60 32 C76 32 87 38 87 54 V94" 
+        fill="none" stroke="url(#goldLuxury)" stroke-width="1.2" stroke-opacity="0.6"/>
 
-  <!-- Interlocking Monogram L & E -->
-  <!-- Letter L (Bold Architectural Upright & Base) -->
-  <path d="M44 45 V81 H66" fill="none" stroke="url(#leGold)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Interlocking Monogram L & E (Stately Serif Typographic Craft) -->
+  <!-- Monogram L (Bold Stem & Foot) -->
+  <path d="M42 46 V84 H68 V76 H52 V46 Z" fill="url(#goldLuxury)"/>
 
-  <!-- Letter E (Refined Horizontal Bars and Vertical Stem) -->
-  <path d="M74 53 H56 V63 H70 M56 63 V81 H76" fill="none" stroke="url(#leGold)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Monogram E (Harmonious Overlap) -->
+  <path d="M60 46 V84 H80 V76 H69 V68 H78 V61 H69 V54 H80 V46 Z" fill="url(#goldLuxury)"/>
 
-  <!-- Base Foundation Pedestal -->
-  <line x1="24" y1="92" x2="96" y2="92" stroke="url(#leGold)" stroke-width="2" stroke-linecap="round"/>
-  <line x1="32" y1="96" x2="88" y2="96" stroke="url(#leGold)" stroke-width="1" stroke-opacity="0.6"/>
-  <circle cx="60" cy="96" r="1.5" fill="url(#leGold)"/>
+  <!-- Architectural Base Pedestal -->
+  <rect x="18" y="94" width="84" height="4.5" rx="2" fill="url(#goldLuxury)"/>
+  <rect x="28" y="101" width="64" height="2.5" rx="1.2" fill="url(#goldLuxury)" opacity="0.8"/>
+  <circle cx="60" cy="102" r="1.5" fill="url(#goldLuxury)"/>
 </svg>
